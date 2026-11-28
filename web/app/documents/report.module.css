@@ -1,0 +1,56 @@
+.caseDocumentsContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 90vw;
+    min-height: 100vh;
+    gap: 20px;
+}
+.reportContainer{
+    scale:0.7;
+    padding:0px;
+    margin-top:-200px;
+    background-color:rgb(232, 223, 209);
+
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(108, 75, 36, 0.12), transparent 35%),
+
+        radial-gradient(ellipse at 85% 75%, rgba(97, 59, 23, 0.13), transparent 40%),
+
+        radial-gradient(ellipse at 50% 100%, rgba(90, 61, 31, 0.1), transparent 45%),
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(72, 55, 33, 0.025) 0px,
+            transparent 1px,
+            transparent 3px
+        );
+}
+.arrowContainer{
+    display:flex;
+    flex-direction:row;
+    margin-top:-100px;
+}
+.leftArrow{
+
+    position: fixed;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+}
+.rightArrow{
+    position: fixed;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+}
