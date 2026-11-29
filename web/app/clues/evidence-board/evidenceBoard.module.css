@@ -1,10 +1,11 @@
 /* Clues Page */
 .clues-page {
     width: 100%;
-    max-width: 90vw;
+    max-width: 95vw;
     margin: 0 auto;
-    padding: 20px;
-    color: var(--clr-text-main);
+
+    color: rgb(52, 27, 0);
+
 }
 /* handwritten fonts 
     font-family: var(--font-caveat), cursive;
@@ -23,10 +24,10 @@
 .evidence-board {
     overflow:hidden;
     width: 100%;
-    min-height: 1100px;
+    min-height: 1200px;
     padding: 10px;
     background-color: #D9B08C;
-    border: 12px solid rgb(52, 29, 1);
+    border: 25px solid rgb(52, 29, 1);
 
     box-shadow:
         inset 0 0 0 3px #F3C477,
@@ -419,7 +420,7 @@ font-weight:bold;
 .suspect-clues::after {
     content: "";
     position: absolute;
-    box-shadow: 1px 3px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 5px 3px 4px rgba(0, 0, 0, 0.3);
 
     width: 8px;
     height: 200px;
@@ -439,7 +440,7 @@ font-weight:bold;
     width: 170px;
     min-width:280px;
     min-height: 250px;
-    padding: 2px 5px;
+    padding: 15px 10px;
     text-decoration: none;
     text-align: left;
     box-shadow: 3px 4px 6px rgba(0, 0, 0, 0.25);
@@ -471,13 +472,13 @@ font-weight:bold;
 }
 
 .sticky-note h3 {
-    font-size: 22px;
+    font-size: 25px;
     margin-top: 2px;
     line-height: 1;
 
 }
 .sticky-note p {
-    font-size: 20px;
+    font-size: 23px;
     font-weight:bold;
     font-family: var(--font-caveat), cursive;
 
@@ -490,7 +491,22 @@ font-weight:bold;
     left:27%;
     z-index:5;
     transform: rotate(10deg);
+    box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.494);
+
+    
 }
+.uvStamp {
+    position: absolute;
+    box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.424);
+    width: 250px;
+    height: fit-content;
+    left: 25%;
+    top: 1900px;
+    z-index: 2;
+    transform: rotate(-10deg);
+}
+
+
 /* four galleries, 3 rows */
 .gallery-board {
     display: flex;
@@ -522,7 +538,7 @@ font-weight:bold;
 
 .gallery-section .sticky-note {
     position: absolute;
-    z-index: 2;
+    z-index: 100;
 }
 
 .gallery-section .clue-position-0 {
@@ -562,21 +578,25 @@ font-weight:bold;
 
 .gallery-string-one {
     position: absolute;
-    top: 30%;
+    top: 27%;
     left: 10%;
     width: 40%;
     height: 7px;
     background-color: #a2060c;
     transform: rotate(22deg);
     z-index: 0;
+    box-shadow: 5px 3px 4px rgba(0, 0, 0, 0.3);
+
 }
 
 .gallery-string-two {
     position: absolute;
-    top: 55%;
+    top: 60%;
     left: 42%;
     width: 15%;
     height: 7px;
+    box-shadow: 5px 3px 4px rgba(0, 0, 0, 0.3);
+
     background-color: #a51e22;
     transform: rotate(-90deg);
     z-index: 0;
@@ -584,12 +604,14 @@ font-weight:bold;
 
 .gallery-string-three {
     position: absolute;
-    top: 30%;
-    left: 45%;
-    width: 48%;
+    top: 37%;
+    left: 49%;
+    width: 35%;
+    box-shadow: 5px 3px 4px rgba(0, 0, 0, 0.3);
+
     height: 7px;
     background-color: #a51e22;
-    transform: rotate(-25deg);
+    transform: rotate(-15deg);
     z-index: 0;
 }
 @media (max-width: 600px) {

@@ -94,6 +94,10 @@ export default async function EvidenceBoard() {
                         src={"/assets/ferryTicket.png"}
                         alt="ferry ticket"
                     />
+                    <img className={styles.uvStamp}
+                        src={"/assets/uvStamp.png"}
+                        alt="uv stamp"
+                    ></img>
 
                 <div className={styles["gallery-board"]}>
                     {galleries.map(gallery => {
@@ -133,7 +137,7 @@ export default async function EvidenceBoard() {
                                             <h3>{clue.title}</h3>
                                         </div>
 
-                                        <p>{clue.description}</p>
+                                        <p>{clue.stickyNote}</p>
                                     </Link>
                                 ))}
 
