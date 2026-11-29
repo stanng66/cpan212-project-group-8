@@ -98,6 +98,10 @@ export default async function EvidenceBoard() {
                         src={"/assets/uvStamp.png"}
                         alt="uv stamp"
                     ></img>
+                    <img className={styles.scent}
+                        src={"/assets/scentClue.png"}
+                        alt="scent clue"
+                    ></img>
 
                 <div className={styles["gallery-board"]}>
                     {galleries.map(gallery => {

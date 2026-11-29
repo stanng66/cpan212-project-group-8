@@ -505,7 +505,15 @@ font-weight:bold;
     z-index: 2;
     transform: rotate(-10deg);
 }
-
+.scent {
+    position: absolute;
+    width: 500px;
+    height: fit-content;
+    left:55%;
+    top: 1300px;
+    z-index: 2;
+    transform: rotate(10deg);
+}
 
 /* four galleries, 3 rows */
 .gallery-board {
