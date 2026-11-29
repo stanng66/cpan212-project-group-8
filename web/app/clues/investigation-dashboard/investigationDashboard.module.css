@@ -249,6 +249,7 @@
     display: block;
     width: fit-content;
     height: 500px;
+    max-width: 100%;
     object-fit: contain;
     box-sizing: border-box;
     border:25px solid #4f2400;
@@ -256,7 +257,7 @@
         inset 0 0 0 3px #b08a52,
         0 4px 10px rgba(0, 0, 0, 0.25);
 
-
+    background-color:#b08a52;
 
 }
 .paintingDetails{
