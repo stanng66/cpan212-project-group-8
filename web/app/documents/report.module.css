@@ -7,6 +7,19 @@
     min-width: 90vw;
     min-height: 100vh;
     gap: 20px;
+    background-color: #302219;
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            rgba(223, 186, 152, 0.2),
+            transparent 75%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0px,
+            transparent 5px,
+            transparent 9px
+        );
 }
 .reportContainer{
     scale:0.7;
@@ -34,7 +47,7 @@
     margin-top:-100px;
 }
 .leftArrow{
-
+    color:antiquewhite;
     position: fixed;
     left: 40px;
     top: 50%;
@@ -45,6 +58,8 @@
     z-index: 10;
 }
 .rightArrow{
+    color:antiquewhite;
+
     position: fixed;
     right: 40px;
     top: 50%;
