@@ -26,8 +26,14 @@ const clueSchema = new mongoose.Schema({
             "Review Records and Statements"
         ]
     },
-
-    description: {
+    stickyNote: {
+        type: String,
+        required: true,
+        trim: true,
+        minlength: 10,
+        maxlength: 500
+    },
+    clueExpanded: {
         type: String,
         required: true,
         trim: true,
