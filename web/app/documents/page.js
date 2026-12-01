@@ -8,8 +8,8 @@ export default function Documents(){
     // additional context for the game
     // array to store all case documents that are too big to be in the investigation dashboard
     const documents =[
-        "/assets/caseReport.png",
-        "/assets/ferryTicket.png",
+        "/assets/clues/caseReport.png",
+        "/assets/clues/ferryTicket.png",
     ];
     const [currentDocument,setCurrentDocument]=useState(0);
 
