@@ -46,13 +46,15 @@ export default async function ClueDetailsPage({ params }) {
     return (
         <div className={styles["investigation-page"]}>
 
-            <h1 className={styles["investigation-title"]}>Investigation Dashboard</h1>
+            <h1 className={styles["investigation-title"]}>Artwork Examination</h1>
 
             <div className={styles["investigation-dashboard"]}>
                 <div className={styles["investigation-layout"]}>
-                    <div className={styles["investigation-sidebar"]}>
+                    <div className={styles["investigation-sidebar"]}>                        
+                        <Link className={styles.back} href="/clues"> 🡤 Investigation Dashboard</Link>                            
+                        <h2>Current Location</h2>
+
                         <section className={styles["investigation-panel"]}>
-                            <h2>Current Location</h2>
 
                             <div className={styles["gallery-list"]}>
                                 {galleries.map((gallery) => (
@@ -86,15 +88,15 @@ export default async function ClueDetailsPage({ params }) {
                     <div className={styles["investigation-navigation"]}>
                         {clue.id > 1 && (
                             <Link href={"/clues/" + (clue.id - 1)}>
-                                Previous Clue
+                                🡠 Previous Clue
                             </Link>
                         )}
 
-                        <Link href="/clues">Back to Clues</Link>
+
 
                         {clue.id < 12 && (
                             <Link href={"/clues/" + (clue.id + 1)}>
-                                Next Clue
+                                Next Clue 🡢
                             </Link>
                         )}
                     </div>

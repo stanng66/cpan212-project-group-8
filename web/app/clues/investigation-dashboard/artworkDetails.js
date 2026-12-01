@@ -30,23 +30,24 @@ export default async function ArtworkDetails({ clue }) {
             {artwork ? (
                 <div className={styles["painting-content"]}>
                     <h2>{artwork.title}</h2>
-
-                    <ArtworkImage
-                        imageId={artwork.image_id}
-                        artworkId={clue.linkedArtworkId}
-                        title={artwork.title}
-                        apiUrl={apiUrl}
-                        className={styles["investigation-artwork-image"]}
-                    />
-
-                    <p><strong>Artist:</strong> {artwork.artist_display}</p>
-                    <p><strong>Date:</strong> {artwork.date_display}</p>
-                    <p><strong>Medium:</strong> {artwork.medium_display}</p>
-
-                    <div className={styles["painting-footnote"]}>
+                    <div className={styles.artworkContainer}>
+                        <ArtworkImage
+                            imageId={artwork.image_id}
+                            artworkId={clue.linkedArtworkId}
+                            title={artwork.title}
+                            apiUrl={apiUrl}
+                            className={styles["investigation-artwork-image"]}
+                        />
+                    </div>
+                    <div className={styles.paintingDetails}>
+                        <p><strong>Artist:</strong> {artwork.artist_display}</p>
+                        <p><strong>Date:</strong> {artwork.date_display}</p>
+                        <p><strong>Medium:</strong> {artwork.medium_display}</p>
+                    </div>
+                    {/* <div className={styles["painting-footnote"]}>
                         <h3>Footnote:</h3>
                         <p>{clue.footnote}</p>
-                    </div>
+                    </div> */}
                 </div>
             ) : (
                 !artworkError && <p>No artwork information available.</p>

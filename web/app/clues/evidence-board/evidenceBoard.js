@@ -2,24 +2,29 @@ import Link from "next/link";
 import styles from "./evidenceBoard.module.css";
 
 const characters = [
-    { id: 1, name: "Bastien Moreau", image: "bastien.jpeg", role: "Victim" },
-    { id: 2, name: "Julian Croft", image: "julian.jpeg", role: "Suspect" },
-    { id: 3, name: "James Donavan", image: "james.jpeg", role: "Suspect" },
-    { id: 4, name: "Arthur Boucher", image: "arthur.jpeg", role: "Suspect" },
-    { id: 5, name: "Chloe Sterling", image: "chloe.jpeg", role: "Suspect" },
-    { id: 6, name: "Dr. Elena Rostova", image: "elena.jpeg", role: "Suspect" },
-    { id: 7, name: "Marcus Brennan", image: "marcus.jpeg", role: "Suspect" }
+    { id: 1, name: "Bastien Moreau", image: "bastien.jpeg", role: "Victim",jobTitle:"Head Museum Curator" },
+    { id: 2, name: "Julian Croft", image: "julian.jpeg", role: "Suspect",jobTitle:"Head Museum Registrar" },
+    { id: 3, name: "James Donavan", image: "james.jpeg", role: "Suspect",jobTitle:"Night-Shift Security Supervisor" },
+    { id: 4, name: "Arthur Boucher", image: "arthur.jpeg", role: "Suspect",jobTitle:"Director of Facilities & Operations" },
+    { id: 5, name: "Chloe Sterling", image: "chloe.jpeg", role: "Suspect",jobTitle:"Lead Exhibition Designer" },
+    { id: 6, name: "Dr. Elena Rostova", image: "elena.jpeg", role: "Suspect",jobTitle:"Chief Paintings Conservator" },
+    { id: 7, name: "Marcus Brennan", image: "marcus.jpeg", role: "Suspect",jobTitle:"Digital Collection Manager" }
 ];
 
 const suspectClues = {
-    2: [4, 9],   // Julian
-    3: [1, 5],   // James
-    4: [8, 11],  // Arthur
-    5: [3, 6],   // Chloe
-    6: [10, 12], // Elena
-    7: [2, 7]    // Marcus
+    2: [4],   // Julian
+    3: [1],   // James
+    4: [8],  // Arthur
+    5: [3],   // Chloe
+    6: [9], // Elena
+    7: [5]    // Marcus
 };
-
+const galleries = [
+    { id: 107, name: "GALLERY 107", clues: [1, 2, 3] },
+    { id: 143, name: "GALLERY 143", clues: [4, 5, 6] },
+    { id: 206, name: "GALLERY 206", clues: [7, 8, 9] },
+    { id: 272, name: "GALLERY 272", clues: [10, 11, 12] }
+];
 export default async function EvidenceBoard() {
     let clues = [];
     let error = "";
@@ -48,11 +53,10 @@ export default async function EvidenceBoard() {
                     <div className={styles["timeline-note"]}>
                         <h3>TIMELINE</h3>
                         <p>
-                            Bastien was murdered in front of the ticket booth.
-
-                            Triggered alarm, his watch was broken at 2:36 AM.
-
-                            It must have been broken during the struggle... that must be the time of death.
+                            On October 23, 2026, Bastien Moreau was murdered in front of the ticket booth. 
+                            He triggered the museum alarm before dying, locking 6 people inside. 
+                            His watch stopped at 2:36 AM—broken during the struggle. 
+                            That puts the time of death at 2:36 AM.
                         </p>
                     </div>
 
@@ -65,7 +69,7 @@ export default async function EvidenceBoard() {
                             alt="Bastien Moreau"
                         />
                         <p>Bastien Moreau</p>
-                        <span>VICTIM - HEAD MUSEUM CURATOR</span>
+                        <span>VICTIM - Head Museum Curator </span>
                     </Link>
 
                     <div className={styles["cause-note"]}>
@@ -78,7 +82,7 @@ export default async function EvidenceBoard() {
                             src="/assets/murderWeapon.jpg"
                             alt="Restoration spatula murder weapon"
                         />
-                        <p>MURDER WEAPON</p>
+                        <p>MURDER WEAPON - RESTORATION SPATULA</p>
                     </div>
 
                     <div className={styles["blue-string-left"]}></div>
@@ -86,44 +90,93 @@ export default async function EvidenceBoard() {
                     <div className={styles["blue-string-weapon"]}></div>
 
                 </div>
+                    <img className={styles.ferryTicket}
+                        src={"/assets/clues/ferryTicket.png"}
+                        alt="ferry ticket"
+                    />
+                    <img className={styles.uvStamp}
+                        src={"/assets/clues/uvStamp.png"}
+                        alt="uv stamp"
+                    ></img>
+                    <img className={styles.scent}
+                        src={"/assets/clues/scentClue.png"}
+                        alt="scent clue"
+                    ></img>
+                    <img className={styles.shippingTrackerNumber}
+                        src={"/assets/clues/shippingTracker.png"}
+                        alt="shipping tracker number"             
+                    ></img>
 
-                <div className={styles["suspects-grid"]}>
-                    {characters
-                        .filter(character => character.role === "Suspect")
-                        .map(character => (
-                            <div className={styles["suspect-section"]} key={character.id}>
+                <div className={styles["gallery-board"]}>
+                    {galleries.map(gallery => {
 
-                                <Link
-                                href={"/characters?characterID=" + character.id}
-                                className={`${styles["character-card"]} ${styles["suspect-card"]}`}
-                                >
-                                    <img
-                                        src={"/assets/characterImages/" + character.image}
-                                        alt={character.name}
-                                    />
-                                    <p>{character.name}</p>
-                                    <span>SUSPECT</span>
-                               </Link>
+                        const galleryClues = clues.filter(clue =>
+                            gallery.clues.includes(Number(clue.id))
+                        );
 
-                                <div className={styles["suspect-clues"]}>
-                                    {clues
-                                        .filter(clue =>
-                                            suspectClues[character.id].includes(Number(clue.id))
-                                        )
-                                        .map(clue => (
-                                            <Link
-                                                href={"/clues/" + clue.id}
-                                                className={styles["sticky-note"]}
-                                                key={clue.id}
-                                            >
-                                                <span>CLUE #{clue.id}</span>
-                                                <h3>{clue.title}</h3>
-                                            </Link>
-                                        ))}
-                                </div>
+                        const gallerySuspects = characters.filter(character =>
+                            character.role === "Suspect" &&
+                            (suspectClues[character.id] || []).some(clueId =>
+                                gallery.clues.includes(clueId)
+                            )
+                        );
+
+                        return (
+                            <div className={styles["gallery-section"]} key={gallery.id}>
+
+                                <h2 className={styles["gallery-title"]}>
+                                    {gallery.name}
+                                </h2>
+
+                        {/* strings lead to the gallery they were found in */}
+                                <div className={styles["gallery-string-one"]}></div>
+                                <div className={styles["gallery-string-two"]}></div>
+                                <div className={styles["gallery-string-three"]}></div>
+
+                            
+                                {galleryClues.map((clue, index) => (
+                                    <Link
+                                        href={"/clues/" + clue.id}
+                                        className={`${styles["sticky-note"]} ${styles["clue-position-" + index]}`}
+                                        key={clue.id}
+                                    >
+                                        <div className={styles.titleClueNumber}>
+                                            <span>CLUE #{clue.id}</span>
+                                            <h3>{clue.title}</h3>
+                                        </div>
+
+                                        <p>{clue.stickyNote}</p>
+                                    </Link>
+                                ))}
+
+                        
+                                {gallerySuspects.map((character, index) => (
+                                    <Link
+                                        href={"/characters?characterID=" + character.id}
+                                        className={`${styles["character-card"]} ${styles["suspect-card"]} ${styles["suspect-position-" + index]}`}
+                                        key={character.id}
+                                    >
+                                        <div className={styles.suspectTitle}>
+                                            SUSPECT
+                                        </div>
+
+                                        <img
+                                            src={"/assets/characterImages/" + character.image}
+                                            alt={character.name}
+                                        />
+
+                                        <p>{character.name}</p>
+                                        <h6>{character.jobTitle}</h6>
+                                    </Link>
+                                ))}
+
                             </div>
-                        ))}
-            </div>
+
+                            
+                        );
+                    })}
+                </div>
+
         </div>
 
             { error && <p>{error}</p> }
