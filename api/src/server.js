@@ -4,10 +4,14 @@ import clueRoutes from "./routes/clueRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import { connectDb } from "./db.js";
+import { sessionMiddleware } from "./session.js";
 
 const app = express();
 
 app.use(express.json());
+
+// middleware session
+app.use(sessionMiddleware);
 
 // notebook API routes
 app.use("/api/notebook",notebookRoutes);
