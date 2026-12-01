@@ -48,7 +48,8 @@ export default function InvestigationDashboard({ clue }) {
                 <div className={styles["clue-popup-overlay"]}>
                     <div className={styles["clue-popup"]}>
                         <h2>{clue.title}</h2>
-                        <p>{clue.description}</p>
+                        {/* Full description of clue that is too large to be on the sticky note */}
+                        <p>{clue.clueExpanded}</p>
 
                         <button
                             type="button"
