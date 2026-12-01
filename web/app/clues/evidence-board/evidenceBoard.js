@@ -91,16 +91,20 @@ export default async function EvidenceBoard() {
 
                 </div>
                     <img className={styles.ferryTicket}
-                        src={"/assets/ferryTicket.png"}
+                        src={"/assets/clues/ferryTicket.png"}
                         alt="ferry ticket"
                     />
                     <img className={styles.uvStamp}
-                        src={"/assets/uvStamp.png"}
+                        src={"/assets/clues/uvStamp.png"}
                         alt="uv stamp"
                     ></img>
                     <img className={styles.scent}
-                        src={"/assets/scentClue.png"}
+                        src={"/assets/clues/scentClue.png"}
                         alt="scent clue"
+                    ></img>
+                    <img className={styles.shippingTrackerNumber}
+                        src={"/assets/clues/shippingTracker.png"}
+                        alt="shipping tracker number"             
                     ></img>
 
                 <div className={styles["gallery-board"]}>
