@@ -62,7 +62,13 @@ const sampleClues = [
         id: 1,
         title: "Fingerprint on the Ferry Ticket",
         forensicAction: "Search For Physical Evidence",
-        description: "A ferry ticket is discovered behind the display frame. Its timestamp places its owner near the museum shortly before Bastien Moreau was last seen alive. A partial fingerprint is visible on the ticket, but it must be compared with other evidence before the owner can be identified.",
+        stickyNote:`England → France, October 23. Marked FJ-01. Partial fingerprint and blue residue found.`,
+        clueExpanded:`Upon examining the artwork's wooden frame, you discover a folded ferry ticket wedged between the backing and the frame. 
+        The ticket records a journey from England to France dated October 23, 2026. 
+        On the reverse, a handwritten reference reads FJ-01. 
+        A partial fingerprint is visible along one edge, with sufficient ridge detail remaining for forensic comparison. 
+        A small amount of blue-coloured residue is also visible near the fingerprint. 
+        The ticket and its markings are photographed and preserved.`,
         footnote: "Look for something that hint at a vistor's arrival. Check whether any fingerprints could help indeitify who was there.",
         locationName: "Gallery 107",
         targetAICGalleryId: 2147480090,
@@ -75,7 +81,10 @@ const sampleClues = [
         id: 2,
         title: "Bird Code",
         forensicAction: "Examine Hidden Messages",
-        description: "A hidden message contains a sequence of bird names. Decoding the sequence reveals the first password for a protected museum access log file. The file requires a second verification code before its contents can be viewed.",
+        stickyNote:`Hidden bird inscription, the first password for protected access logs.`,
+        clueExpanded:`Upon examining the three birds depicted in the print, you discover a microscopic inscription concealed among the decorative details: "Two mallard ducks and a kingfisher, where two gather one must lead." 
+        Further examination reveals a kyōka poem accompanying the mallards, describing a love letter being sent through a messenger and the sender growing impatient as the message is delayed. Beneath the inscription, you discover a second verse: "Two swim together, one watches alone. One follows the water, one takes to the air. 
+        Among the three, seek the one who leads. What bird holds the answer?"`,
         footnote: "Pay attention to the birds and written details. Could a sequence or pattern of names hide a message?",
         locationName: "Gallery 107",
         targetAICGalleryId: 2147480090,
@@ -86,9 +95,14 @@ const sampleClues = [
     },
     {
         id: 3,
-        title: "Unusual Perfume Scent",
+        title: "Strong Perfume Scent",
         forensicAction: "Analyze Traces and Residue",
-        description: "A floral perfume scent is detected near the display. A witness reports that exhibition designer Chloe Sterling wore a similar scent earlier that evening. This makes Chloe worth investigating, but the scent alone cannot confirm that she was present during the murder.",
+        stickyNote:`Hidden message: "When the lanterns fade, the second meeting begins." Floral perfume traces found.`,
+        clueExpanded: `Upon examining the figures beneath their umbrellas, you notice a faint handwritten message concealed along the lower edge of the artwork's frame. 
+        It reads: "When the lanterns fade, the second meeting begins." 
+        The wording appears deliberately placed and does not form part of the original artwork. 
+        Closer examination reveals a strong floral perfume trace near the lower frame. 
+        Both findings are photographed and preserved for further examination.`,
         footnote: "Consider the rainy night setting of the painting. Investigate whether an unusual scent could connect someone to the scene.",
         locationName: "Gallery 107",
         targetAICGalleryId: 2147480090,
@@ -101,7 +115,8 @@ const sampleClues = [
         id: 4,
         title: "Acquisition Symbol",
         forensicAction: "Review Records and Statements",
-        description: "A symbol found during the artwork inspection matches a marking on a suspicious acquisition document. The document relates to an acquisition handled by registrar Julian Croft. An internal note suggests that Bastien had questioned irregularities in the paperwork shortly before his death.",
+        stickyNote:`UV examination of the decorative details on the Inscribed Mina'i Bowl revealed a hidden stamp. The same symbol appears on several acquisition records containing unusual handwritten annotations and irregularities.`,
+        clueExpanded: `Upon examining the bowl under ultraviolet light, an unusual stamp becomes visible among its decorative details. The marking is not visible under normal lighting. Further comparison with museum documentation reveals an identical stamp on an acquisition record. The document also contains several handwritten annotations and irregularities in its recorded information. A photograph of the marking and a copy of the acquisition record are retained.`,
         footnote: "Examine the different decorative details. Look for a symbol that might match one on a museum acquisition document.",
         locationName: "Gallery 143",
         targetAICGalleryId: 26131,
@@ -114,7 +129,8 @@ const sampleClues = [
         id: 5,
         title: "Conflicted Time",
         forensicAction: "Examine Hidden Messages",
-        description: "A coded message reveals the time of a private meeting between Bastien Moreau and a member of museum staff. Julian Croft's initial statement places him elsewhere during that period. The meeting time must be checked against the access log and witness accounts before his statement can be judged inaccurate.",
+        stickyNote:`Examination of Serving Bowl with Miniature Figures revealed a section of decoration inconsistent with the surrounding glaze. Beneath the altered restoration layer was an unregistered inventory code: UK-10-23.`,
+        clueExpanded: "Upon examining the bowl's surface, you notice a small section of decoration that appears inconsistent with the surrounding glaze. Under ultraviolet light, the area reveals traces of a restoration material that differs from the original surface. Further examination exposes a marking beneath the altered layer. The marking consists of a short alphanumeric inventory code that does not appear in the artwork's current museum catalogue entry. It reads: UK-10-23. A photograph of the marking and a sample of the restoration material are collected and preserved.",
         footnote: "Look closely at the written decoration and patterns. A coded message may reveal the time of a private meeting.",
         locationName: "Gallery 143",
         targetAICGalleryId: 26131,
@@ -127,7 +143,15 @@ const sampleClues = [
         id: 6,
         title: "Blue Paint Residue",
         forensicAction: "Analyze Traces and Residue",
-        description: "A blue paint sample is recovered near the display. Its colour resembles paint listed among the materials used in the exhibition design area, where Chloe Sterling works. The sample does not identify who left it, so the exhibition schedule and staff access records must be checked.",
+        stickyNote:`On the Serving Dish (Tabaq), several fish-scale patterns contain tiny variations in their painted lines and shapes. When examined together, the markings spell UK-04 FR FJ-04 and appear to have been added after the original glazing.`,
+
+        clueExpanded: `Upon examining the intricate turquoise and blue fish-scale patterns, 
+        you notice that several scales appear slightly different from the surrounding decoration. 
+        Under magnification, you discover tiny variations in their painted lines and shapes. 
+        When the unusual markings are examined together, they form a sequence of characters: UK-04 FR FJ-04. 
+        Further examination reveals that the markings were added over the original glaze. 
+        The sequence is not recorded in the museum's catalogue documentation. 
+        Photographs of the markings are taken and preserved.`,
         footnote: "Notice the blue and turquoise decoration. Investigate a paint trace and compare its colour with materials used in the exhibition area.",
         locationName: "Gallery 143",
         targetAICGalleryId: 26131,
@@ -140,7 +164,13 @@ const sampleClues = [
         id: 7,
         title: "Hidden Password",
         forensicAction: "Examine Hidden Messages",
-        description: "A small note is found behind the display label. It contains the second verification code required to open the protected access log file. The log records an entry into a restricted area near the estimated time of Bastien's death, but the entry alone does not prove who committed the murder.",
+        stickyNote: `A handwritten note behind the display label contains a universal security key code. Access log showing restricted system activity at 1:47 AM on October 24.`,
+
+        clueExpanded: `You discover a small handwritten note concealed behind the artwork's display label. 
+        The note contains a sequence of characters that serves as the second verification code required to open a protected access log file. 
+        After entering the code alongside the previously recovered password, the file becomes accessible. 
+        The log contains a record of restricted system access at 1:47 AM on October 23, 2026. 
+        A copy of the access log and the handwritten note are preserved for further examination.`,
         footnote: "Examine the figures and symbolic details. Search the display area for a hidden code that may unlock a restricted access log.",
         locationName: "Gallery 206",
         targetAICGalleryId: 2147483633,
@@ -153,7 +183,12 @@ const sampleClues = [
         id: 8,
         title: "Fingerprint Found On Key",
         forensicAction: "Search For Physical Evidence",
-        description: "A key recovered near the crime scene carries a partial fingerprint. The fictional forensic comparison indicates that it may match the fingerprint on the ferry ticket from Clue 1. The key is assigned to an area managed by Facilities and Operations, but the sign-out record must be checked to determine who could have used it.",
+        stickyNote:`Examination of Gian Lodovico Madruzzo led to a key discovered near the crime scene. Its partial fingerprint may match the print recovered from the ferry ticket. The key is associated with a restricted museum area.`,
+
+        clueExpanded:`Upon examining a key recovered near the crime scene, you discover a partial fingerprint along its metal surface. 
+        Forensic comparison indicates that the fingerprint may match the partial impression recovered from the ferry ticket. 
+        The key is identified as belonging to a restricted area of the museum. 
+        Its identification number and fingerprint details are documented, and the relevant key sign-out records were retained for further examination.`,
         footnote: "Study the portrait and its details before examining the key evidence. A fingerprint comparison may connect the key to another clue.",
         locationName: "Gallery 206",
         targetAICGalleryId: 2147483633,
@@ -166,7 +201,13 @@ const sampleClues = [
         id: 9,
         title: "Conflicting Witness Statement",
         forensicAction: "Review Records and Statements",
-        description: "A witness states that Bastien was seen in a particular gallery shortly before his death. However, the reported time conflicts with the private meeting described in Clue 5. The access log may help establish which movements are supported by the available records.",
+        stickyNote:`Hidden among the decorative details of The Feast in the House of Simon is an inscription referencing a gathering. A concealed note behind the frame confirms a private meeting scheduled for October 23, 2026, at 11:40 PM.`,
+
+        clueExpanded: `Upon examining the crowded scene, you notice a small inscription concealed within the decorative details near the table. 
+        The inscription reads: "The fourth bell marks the gathering; the empty place belongs to the keeper."
+        Beneath the inscription, a sequence of numbers is discovered: 23-10-26 / 23:40. 
+        Further examination reveals a handwritten note concealed behind the frame confirming a private gathering scheduled for 11:40 PM on October 23, 2026.
+        Both discoveries are photographed and preserved for further examination.`,
         footnote: "Look at the many different people in the scene. Compare the witness's account with the timeline and other evidence as someone might not be truthful.",
         locationName: "Gallery 206",
         targetAICGalleryId: 2147483633,
@@ -179,20 +220,28 @@ const sampleClues = [
         id: 10,
         title: "The Snowy Footprint",
         forensicAction: "Analyze Traces and Residue",
-        description: "A footprint near an entrance contains traces of salt and gravel, suggesting that someone may have entered from outside. The evidence is consistent with outdoor footwear in winter, but it cannot establish who made the print. The night-shift patrol log and entrance records may help narrow down when the person entered.",
+        stickyNote:`A distinctive footwear pattern contains traces of salt and gravel, potentially linking it to the museum's exterior entrances.`,
+        clueExpanded: `A footprint near an entrance contains traces of salt and gravel, suggesting that someone may have entered from outside. 
+        The evidence is consistent with outdoor footwear in winter, but it cannot establish who made the print. 
+        The night-shift patrol log and entrance records may help narrow down when the person entered.`,
         footnote: "Look at the snowy setting. Investigate a footprint for traces that might reveal where someone entered the museum.",
         locationName: "Gallery 272",
         targetAICGalleryId: 2147478068,
         linkedArtworkId: 109780,
         linkedSuspectId: 3,
-        character: insertedCharacters[5]._id,
+        character: insertedCharacters[2]._id,
         targetAICAPIMetadataField: "id,title,artist_display,medium_display,description"
     },
     {
         id: 11,
         title: "Cleaning Chemical",
         forensicAction: "Analyze Traces and Residue",
-        description: "A chemical trace is found near the display. It resembles a product listed in the museum's maintenance or conservation records. The player must check who signed out the product, whether its use was authorized, and whether the recorded time matches activity near the crime scene.",
+        stickyNote:`Examination of the wooden frame surrounding At Mouquin's revealed an unusually pale, bleached section along its lower edge. Faint chemical residue within the wood grain suggests that a cleaning agent was recently applied.`,
+
+        clueExpanded: `Upon examining the wooden frame surrounding the painting, you notice an irregular patch along its lower edge. 
+        Unlike the surrounding wood, this section appears noticeably lighter, as though it has been bleached or treated with a cleaning material.
+        Closer inspection reveals faint residue within the wood grain, suggesting that a cleaning agent was recently applied to the area. 
+        The affected section is photographed and a sample of the residue is collected for further examination.`,
         footnote: "Notice the restaurant setting and the people gathered there. Check the trace evidence for a chemical that might match museum cleaning or conservation supplies.",
         locationName: "Gallery 272",
         targetAICGalleryId: 2147478068,
@@ -205,8 +254,11 @@ const sampleClues = [
         id: 12,
         title: "The Final Location Code",
         forensicAction: "Examine Hidden Messages",
-        description: "The final code reveals a restricted location and a time window connected to Bastien's last known movements. The access log, key record, meeting note, witness statement, footprint report, and chemical sign-out record must now be compared. Identify the suspect whose movements and connection to the evidence best fit the timeline, and explain any evidence that appears to contradict the accusation.",
-        footnote: "Examine the figures and symbolic details. Search the display area for a hidden code that may unlock a restricted access log.",
+        stickyNote:`A concealed note was discovered between the frame and backing of Renganeschi's Saturday Night. It describes an upcoming ferry shipment from England to France on October 24, marked FJ-07, suggesting another transfer is planned.`,
+        clueExpanded: `Upon examining the painting, you notice a slight separation along the inner edge of the wooden frame. 
+        Closer inspection reveals a small handwritten note concealed between the frame and the backing.
+        The note contains details of an upcoming ferry crossing from England to France, scheduled for October 24, 2026. Beside the crossing information is the notation FJ-07, matching a reference found on the previously recovered ferry ticket.
+        The note is photographed and preserved for further examination.`,
         locationName: "Gallery 272",
         targetAICGalleryId: 2147478068,
         linkedArtworkId: 118284,

@@ -1,75 +1,134 @@
 /* Investigation Page */
 .investigation-page {
     width: 100%;
+    min-height: 100vh;
     padding: 20px 30px 50px;
-    font-family: Georgia, serif;
+    font-family: var(--font-caveat), cursive;
+    background-color: #302219;
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            rgba(223, 186, 152, 0.2),
+            transparent 75%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0px,
+            transparent 5px,
+            transparent 9px
+        );
 }
+/* handwritten fonts 
+    font-family: var(--font-caveat), cursive;
+    font-family: var(--font-reenie-beanie), cursive;
 
+    */
 .investigation-title {
-    font-size: 36px;
-    color: var(--clr-primary);
+    font-size: 40px;
+    color: rgb(255, 242, 220);
+;
     margin-bottom: 20px;
+
+    font-family: var(--font-caveat), cursive;
+
 }
 
 /* Dashboard Container */
 .investigation-dashboard {
-    width: 100%;
-    max-width: 1400px;
+    width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
-    background-color: #fffef3;
+    background-color:rgb(255, 242, 220);
+
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(108, 75, 36, 0.12), transparent 35%),
+
+        radial-gradient(ellipse at 85% 75%, rgba(97, 59, 23, 0.13), transparent 40%),
+
+        radial-gradient(ellipse at 50% 100%, rgba(90, 61, 31, 0.1), transparent 45%),
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(72, 55, 33, 0.025) 0px,
+            transparent 1px,
+            transparent 3px
+    );
     border: 4px solid black;
-    border-radius: 20px;
-    box-shadow: 20px 20px 0 #cccccc;
+
+    box-shadow: 20px 20px 0 #271e00ae;
     overflow: hidden;
 }
 
 .investigation-dashboard h2,
 .investigation-dashboard h3,
 .investigation-dashboard strong {
-    color: var(--clr-primary);
-}
+    color: rgb(73, 46, 0);
 
+    
+    font-family: var(--font-caveat), cursive;
+
+}
+.investigation-dashboard h2{
+    text-align:center;
+}
 /* Dashboard Layout */
 .investigation-layout {
     display: grid;
     grid-template-columns: 30% 70%;
-    padding: 30px;
+    padding: 20px;
 }
 
 .investigation-sidebar {
-    padding: 0 30px 0 10px;
+
     border-right: 1px solid #555;
 }
 
 .painting-panel {
-    padding: 0 30px 0 50px;
+
     min-width: 0;
+    background-image:url("/assets/evidenceStamp.png");
+    position: relative;
+    padding: 0 25px;
+    min-width: 0;
+    background-image: url("/assets/evidenceStamp.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: 150px auto;
 }
 
 /* Current Location */
 .investigation-panel h2 {
-    font-family: Georgia, serif;
-    font-size: 26px;
-    color: var(--clr-primary);
-    margin-bottom: 20px;
-}
+    font-family: var(--font-caveat), cursive;
 
+    font-size: 30px;
+    color: rgb(64, 21, 0);
+    margin-bottom: 10px;
+}
+.investigation-panel p {
+    margin-top:16px;
+    font-size:16px;
+}
 .gallery-list {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 10px;
+    margin-left: 25px;
+    
 }
 
 .gallery-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 19px;
+    gap: 10px;
+    font-size: 25px;
+
 }
 
 .gallery-marker {
-    color: var(--clr-primary);
+    color: rgb(64, 21, 0);
+
     font-weight: bold;
+    font-size:30px;
 }
 
 /* Responsive Layout */
@@ -102,20 +161,31 @@
 
 .investigation-navigation {
     display: flex;
-    gap: 15px;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
 .investigation-footer a {
-    color: var(--clr-primary);
-    font-family: Georgia, serif;
-    font-size: 16px;
+    color: rgb(59, 15, 0);
+    font-family: var(--font-caveat), cursive;
+    font-size: 20px;
     font-weight: bold;
     text-decoration: none;
 }
+.back{
+    font-size:23px;
 
+
+}
+.back:hover{
+    font-size:23px;
+    margin-bottom:30px;
+    text-decoration: underline;
+
+}
 .investigation-footer a:hover {
     text-decoration: underline;
+
 }
 
 /* Notebook Link */
@@ -133,8 +203,9 @@
 }
 
 .clue-details-page h1 {
-    font-family: Georgia, serif;
-    font-size: 36px;
+    font-family: var(--font-caveat), cursive;
+
+    font-size: 40px;
     color: var(--clr-primary);
     margin-bottom: 12px;
     text-align: center;
@@ -157,36 +228,55 @@
 
 /* Artwork Display */
 .painting-panel h2 {
-    font-family: Georgia, serif;
-    font-size: 26px;
-    color: var(--clr-primary);
-    margin-bottom: 20px;
+    font-family: var(--font-caveat), cursive;
+
+    font-size: 35px;
+    color: #4f2400;
+    margin-bottom: 7px;
 }
 
 .painting-content {
     width: 100%;
+    
 }
-
+.artworkContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+}
 .investigation-artwork-image {
     display: block;
-    width: 100%;
-    height: 430px;
+    width: fit-content;
+    height: 500px;
+    max-width: 100%;
     object-fit: contain;
     box-sizing: border-box;
-    border: 4px solid #444;
-    border-radius: 5px;
-    margin-bottom: 25px;
+    border:25px solid #4f2400;
+    box-shadow:
+        inset 0 0 0 3px #b08a52,
+        0 4px 10px rgba(0, 0, 0, 0.25);
+
+    background-color:#b08a52;
+
 }
+.paintingDetails{
+    text-align:center;
+    margin-top:10px;
+}
+
 
 .painting-content p {
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 12px;
+    font-size: 25px;
+    line-height: 1;
+    margin-bottom: 5px;
+    
+}
+.artistName{
+    font-size: 35px;
+
 }
 
-.painting-content strong {
-    color: var(--clr-primary);
-}
 
 /* Artwork Footnote */
 .painting-footnote {
@@ -196,7 +286,7 @@
     border-left: 4px solid var(--clr-primary);
 }
 
-.painting-footnote h3 {
+/* .painting-footnote h3 {
     font-family: Georgia, serif;
     font-size: 20px;
     color: var(--clr-primary);
@@ -207,7 +297,7 @@
     font-size: 17px;
     line-height: 1.6;
     margin-bottom: 0;
-}
+} */
 
 /* Investigate Further */
 .investigation-sidebar .investigation-panel + .investigation-panel {
@@ -215,20 +305,28 @@
     padding-top: 25px;
     border-top: 1px solid #555;
 }
+.investigation-sidebar h2{
+    font-family: var(--font-caveat), cursive;
+    font-size:30px;
+}
 
 .investigation-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+
+    margin-left: 25px;
+
 }
 
 .investigation-action-button {
     background: none;
     border: none;
     color: var(--clr-text-main);
-    font-family: Georgia, serif;
-    font-size: 18px;
+    font-family: var(--font-caveat), cursive;
+    font-size:25px;
+
     text-align: left;
     cursor: pointer;
     padding: 10px;
@@ -236,7 +334,7 @@
 }
 
 .investigation-action-button:hover {
-    background-color: var(--clr-primary);
+    background-color: rgb(73, 46, 0);
     color: white;
 }
 

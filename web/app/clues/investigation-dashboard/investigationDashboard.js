@@ -27,7 +27,6 @@ export default function InvestigationDashboard({ clue }) {
             <section className={styles["investigation-panel"]}>
                 <h2>Investigate Further</h2>
 
-                <p>Saved clues: {savedClueCount}</p> {/* Used temporarily to display the number of clues saved in the investigation context */}
 
                 <div className={styles["investigation-actions"]}>
                     {investigationActions.map((action) => (
@@ -41,13 +40,16 @@ export default function InvestigationDashboard({ clue }) {
                         </button>
                     ))}
                 </div>
+                <p>Saved clues: {savedClueCount}</p> {/* Used temporarily to display the number of clues saved in the investigation context */}
+
             </section>
 
             {showClue && (
                 <div className={styles["clue-popup-overlay"]}>
                     <div className={styles["clue-popup"]}>
                         <h2>{clue.title}</h2>
-                        <p>{clue.description}</p>
+                        {/* Full description of clue that is too large to be on the sticky note */}
+                        <p>{clue.clueExpanded}</p>
 
                         <button
                             type="button"
