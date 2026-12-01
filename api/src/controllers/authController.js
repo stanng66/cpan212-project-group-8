@@ -2,84 +2,133 @@ import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 
 export async function register(req, res) {
-    const { email, password } = req.body;
+    try {
+        const { email, password } = req.body;
 
-    if (!email || !password) {
-        return res.status(400).json({
-            error: {message: "Email and password are required"}
+        if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
+            return res.status(400).json({error: { message: "Email and password are required" }});
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        // Checks if it resembles a valid email address
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({error: { message: "Please provide a valid email address" }});
+        }
+
+        // Pass words are at least 8 characters
+        if (password.length < 8) {
+            return res.status(400).json({error: {message: "Password must be at least 8 characters"}});
+        }
+
+        // Passwords are at most 72 bytes
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).json({error: {message: "Password must be at most 72 bytes"}});
+        }
+
+        // Check if email already exists
+        const existingUser = await User.findOne({ email: normalizedEmail });
+
+        if (existingUser) {
+            return res.status(400).json({error: {message: "Email already exists"}});
+        }
+
+        // Hash the password before storing it.
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // Create the user before regenerating the session.
+        const user = await User.create({email: normalizedEmail, passwordHash});
+
+        // Regenerate the session after registration.
+        await new Promise((resolve, reject) => {
+            req.session.regenerate((err) => {
+                if (err) reject(err);
+                else resolve();
+            });
         });
-    }
 
-    // Pass words are at least 8 characters
-    if (password.length < 8) {
-        return res.status(400).json({
-            error: {message: "Password must be at least 8 characters"}
-        });
-    }
-
-    // Passwords are at most 72 bytes
-    if (Buffer.byteLength(password, "utf8") > 72) {
-        return res.status(400).json({
-            error: {message: "Password must be at most 72 bytes"}
-        });
-    }
-
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-        return res.status(400).json({
-            error: {
-                message: "Email already exists"
-            }
-        });
-    }
-
-    // The session is regenerated on register and login.
-    req.session.regenerate((err) => {
-    if (err) {
-        return res.status(500).json({error: {message: "Session error"}});
-    }
         req.session.userId = user._id;
 
+        // Save the new session before responding.
+        await new Promise((resolve, reject) => {
+            req.session.save((err) => {
+                if (err) reject(err);
+                else resolve();
+            });
+        });
+
         return res.status(201).json(user);
-    });
+    } catch (error) {
+        // Handle duplicate email race conditions.
+        if (error.code === 11000) {
+            return res.status(400).json({error: { message: "Email already exists" }});
+        }
 
-    const passwordHash = await bcrypt.hash(password, 10);
-    const user = await User.create({email, passwordHash});
-
-    return res.status(201).json(user);
+        console.error("Registration error:", error);
+        return res.status(500).json({error: { message: "Registration failed" }});
+    }
 }
 
 export async function login(req, res) {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
-    // A wrong email and a wrong password get the same 401 message.
-    const invalidResponse = () => res.status(401).json({error: {message: "Invalid email or password"}});
+    try {
+        const { email, password } = req.body;
+       
+        // A wrong email and a wrong password get the same 401 message.
+        const invalidResponse = () => res.status(401).json({error: {message: "Invalid email or password"}});
 
-    if (!user) {
-        return invalidResponse();
+        if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+            return invalidResponse();
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        // Checks if it resembles a valid email address
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({error: { message: "Please provide a valid email address" }});
+        }
+        
+        const user = await User.findOne({ email: normalizedEmail });
+
+        if (!user) {
+            return invalidResponse();
+        }
+
+        const passwordMatches = await bcrypt.compare(password, user.passwordHash);
+
+        if (!passwordMatches) {
+            return invalidResponse();
+        }
+
+        // The session is regenerated on register and login.
+        await new Promise((resolve, reject) => {
+            req.session.regenerate((err) => {
+                if (err) reject(err);
+                else resolve();
+            });
+        });
+
+        req.session.userId = user._id;
+
+        // Save the session before responding.
+        await new Promise((resolve, reject) => {
+            req.session.save((err) => {
+                if (err) reject(err);
+                else resolve();
+            });
+        });
+
+        return res.status(200).json(user);
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        return res.status(500).json({error: { message: "Login failed" }});
     }
-
-    const passwordMatches = await bcrypt.compare(password, user.passwordHash);
-
-    if (!passwordMatches) {
-        return invalidResponse();
-    }
-
-    // The session is regenerated on register and login.
-    req.session.regenerate((err) => {
-    if (err) {
-        return res.status(500).json({error: {message: "Session error"}});
-    }
-
-    req.session.userId = user._id;
-
-    return res.status(200).json(user);
-});
-
-    return res.status(200).json(user);
 }
 
 export async function logout(req, res) {
+    if (!req.session) {
+        return res.status(204).end();
+    }
+    
     req.session.destroy((err) => {
         if (err) {
             return res.status(500).json({ error: {message: "Logout failed"}});
@@ -91,15 +140,23 @@ export async function logout(req, res) {
 }
 
 export async function currentUser(req, res) {
-     if (!req.session.userId) {
-        return res.status(401).json({error: {message: "Unauthorized"}});
+    try {
+         if (!req.session.userId) {
+            return res.status(401).json({error: {message: "Unauthorized"}});
+        }
+
+        const user = await User.findById(req.session.userId);
+
+        if (!user) {
+            return res.status(401).json({error: {message: "Unauthorized"}});
+        }
+
+        return res.status(200).json(user);
+    } catch (error) {
+         console.error("Current user error:", error);
+
+        return res.status(500).json({
+            error: { message: "Unable to retrieve current user" }
+        });
     }
-
-    const user = await User.findById(req.session.userId);
-
-    if (!user) {
-        return res.status(401).json({error: {message: "Unauthorized"}});
-    }
-
-    return res.status(200).json(user);
 }

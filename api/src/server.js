@@ -5,6 +5,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import { connectDb } from "./db.js";
 import { sessionMiddleware } from "./session.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -12,6 +13,9 @@ app.use(express.json());
 
 // middleware session
 app.use(sessionMiddleware);
+
+// auth API routes
+app.use("/api/auth", authRoutes);
 
 // notebook API routes
 app.use("/api/notebook",notebookRoutes);
