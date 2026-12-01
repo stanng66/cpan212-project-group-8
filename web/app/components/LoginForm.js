@@ -29,6 +29,16 @@ export default function LoginForm() {
                         required
                     />
 
+                    <label htmlFor="registerEmail">Email Address</label>
+                    
+                    <input
+                        id="registerEmail"
+                        name="registerEmail"
+                        type="email"
+                        placeholder="Enter email address"
+                        required
+                    />
+
                     <label htmlFor="loginPassword" className="login-password-label"> Password</label>
 
                     <input 

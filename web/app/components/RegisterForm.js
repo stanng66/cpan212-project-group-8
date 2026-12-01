@@ -17,9 +17,7 @@ export default function RegisterForm() {
                 </h1>
 
                 <form id="registerForm" className="register-form" onSubmit={handleRegister}>
-                    <label htmlFor="registerUsername" className="register-username-label">
-                        Detective Username
-                    </label>
+                    <label htmlFor="registerUsername" className="register-username-label">Detective Username</label>
 
                     <input 
                         id="registerUsername"
@@ -27,6 +25,16 @@ export default function RegisterForm() {
                         className="register-username-input"
                         type="text"
                         placeholder="Choose username"
+                        required
+                    />
+
+                    <label htmlFor="registerEmail">Email Address</label>
+                    
+                    <input
+                        id="registerEmail"
+                        name="registerEmail"
+                        type="email"
+                        placeholder="Enter email address"
                         required
                     />
 
