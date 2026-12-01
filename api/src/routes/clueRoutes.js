@@ -1,5 +1,4 @@
 import express from "express";
-
 import {
     getClues,
     getClueById,
@@ -9,14 +8,15 @@ import {
     getArtworkById,
     getClueArtworkImage
 } from "../controllers/clueController.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = express.Router();
 
 router.get("/", getClues);
 router.get("/:id", getClueById);
-router.post("/", createClue);
-router.put("/:id", updateClue);
-router.delete("/:id", deleteClue);
+router.post("/", requireAuth, createClue);
+router.put("/:id", requireAuth, updateClue);
+router.delete("/:id", requireAuth, deleteClue);
 router.get("/artwork/:id", getArtworkById);
 router.get("/artwork/image/:imageId", getClueArtworkImage);
 

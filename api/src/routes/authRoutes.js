@@ -3,6 +3,7 @@ import { register, login, logout, currentUser } from "../controllers/authControl
 
 const router = express.Router();
 
+// Auth API routes endpoints
 router.post("/register", register);
 router.post("/login", login);
 router.post("/logout", logout);
