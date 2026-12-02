@@ -1,19 +1,53 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function RegisterForm() {
     const router = useRouter();
-    const handleRegister = (event) => {
+    const [error, setError] = useState("");
+    const handleRegister = async (event) => {
         event.preventDefault();
-        router.push("/clues");
+
+        const form = event.target;
+        const username = form.registerUsername.value;
+        const email = form.registerEmail.value;
+        const password = form.registerPassword.value;
+
+        setError("");
+
+        try {
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(
+                    data.error?.message ??
+                    "Registration failed"
+                );
+                return;
+            }
+
+            // Redirect after successful registration
+            router.push("/clues");
+        } catch (error) {
+            setError("An error occurred during registration");
+        }
+        // router.push("/clues");
     };
 
     return (
         <section className="auth-page">
             <div className="auth-card">
                 <h1 className="register-title">
-                    Welcome, Detective
+                    Welcome, Create your Detective Account
                 </h1>
 
                 <form id="registerForm" className="register-form" onSubmit={handleRegister}>
@@ -54,6 +88,8 @@ export default function RegisterForm() {
                     </button>
 
                 </form>
+
+                {error && (<p className="auth-error">{error}</p>)}
 
                 <div className="auth-project">
                     The Curator's Last Shift

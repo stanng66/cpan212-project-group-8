@@ -1,11 +1,36 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function LoginForm() {
     const router = useRouter();
-    const handleLogin = (event) => {
+    const [error, setError] = useState("");
+
+    const handleLogin = async (event) => {
         event.preventDefault();
+
+        const form = event.target;
+        const email = form.loginEmail.value;
+        const password = form.loginPassword.value;
+
+        setError("");
+        
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({email,password})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            setError(
+                data.error?.message ??
+                "Login failed"
+            );
+            return;
+        }
         router.push("/clues");
     };
 
@@ -18,7 +43,7 @@ export default function LoginForm() {
                 </h1>
 
                 <form id="loginForm" className="login-form" onSubmit={handleLogin}>
-                    <label htmlFor="loginUsername" className="login-username-label"> Detective Username</label>
+                    {/*<label htmlFor="loginUsername" className="login-username-label"> Detective Username</label>
 
                     <input 
                         id="loginUsername"
@@ -27,13 +52,13 @@ export default function LoginForm() {
                         type="text"
                         placeholder="Enter username"
                         required
-                    />
+                    /> */}
 
-                    <label htmlFor="registerEmail">Email Address</label>
+                    <label htmlFor="loginEmail">Email Address</label>
                     
                     <input
-                        id="registerEmail"
-                        name="registerEmail"
+                        id="loginEmail"
+                        name="loginEmail"
                         type="email"
                         placeholder="Enter email address"
                         required
@@ -58,6 +83,8 @@ export default function LoginForm() {
                     </button>
 
                 </form>
+
+                {error && (<p className="auth-error">{error}</p>)}
 
                 <div className="auth-project">
                     The Curator's Last Shift

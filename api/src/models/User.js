@@ -3,6 +3,13 @@ import mongoose from "mongoose";
 // User model with a unique email and password hashed with bcrypt.
 const userSchema = new mongoose.Schema(
     {
+        username: {
+            type: String,
+            required: true,
+            unique: true,
+            trim: true
+       },
+
         email: {
             type: String,
             required: true,

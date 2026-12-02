@@ -3,12 +3,13 @@ import User from "../models/User.js";
 
 export async function register(req, res) {
     try {
-        const { email, password } = req.body;
+        const { username, email, password } = req.body;
 
-        if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
-            return res.status(400).json({error: { message: "Email and password are required" }});
+        if (typeof username !== "string" || !username.trim() || typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
+            return res.status(400).json({error: { message: "Username, email and password are required" }});
         }
 
+        const normalizedUsername = username.trim();
         const normalizedEmail = email.trim().toLowerCase();
         // Checks if it resembles a valid email address
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
@@ -22,21 +23,31 @@ export async function register(req, res) {
 
         // Passwords are at most 72 bytes
         if (Buffer.byteLength(password, "utf8") > 72) {
-            return res.status(400).json({error: {message: "Password must be at most 72 bytes"}});
+            return res.status(400).json({
+                error: {message: "Password must be at most 72 bytes"}
+            });
         }
 
         // Check if email already exists
         const existingUser = await User.findOne({ email: normalizedEmail });
-
         if (existingUser) {
             return res.status(400).json({error: {message: "Email already exists"}});
+        }
+
+        // Check if username already exists.
+        const existingUsername = await User.findOne({username: normalizedUsername});
+
+        if (existingUsername) {
+            return res.status(400).json({
+                error: {message: "Username already exists"}
+            });
         }
 
         // Hash the password before storing it.
         const passwordHash = await bcrypt.hash(password, 10);
 
         // Create the user before regenerating the session.
-        const user = await User.create({email: normalizedEmail, passwordHash});
+        const user = await User.create({username: normalizedUsername, email: normalizedEmail, passwordHash});
 
         // Regenerate the session after registration.
         await new Promise((resolve, reject) => {
@@ -56,15 +67,25 @@ export async function register(req, res) {
             });
         });
 
-        return res.status(201).json(user);
+        return res.status(201).json({message: "Registration successful",
+            user: {
+                _id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        });
     } catch (error) {
         // Handle duplicate email race conditions.
         if (error.code === 11000) {
-            return res.status(400).json({error: { message: "Email already exists" }});
+            return res.status(400).json({
+                error: { message: "Email already exists" }
+            });
         }
 
         console.error("Registration error:", error);
-        return res.status(500).json({error: { message: "Registration failed" }});
+        return res.status(500).json({
+            error: { message: "Registration failed" }
+        });
     }
 }
 

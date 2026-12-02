@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 import styles from '../createNote.module.css';
@@ -14,6 +13,35 @@ export default function CreateNotebookPage() {
     const [content, setContent] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [authChecking, setAuthChecking] = useState(true);
+
+    useEffect(() => {
+        const checkAuthentication = async () => {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                if (response.status === 401) {
+                    router.replace('/login');
+                    return;
+                }
+
+                if (!response.ok) {
+                    setError('Unable to verify your login. Please try again.');
+                    setAuthChecking(false);
+                    return;
+                }
+                setAuthChecking(false);
+
+            } catch (error) {
+                setError('Unable to check authentication.');
+            }
+        };
+
+        checkAuthentication();
+    }, [router]);
 
     const submit = async (event) => {
         event.preventDefault();
@@ -24,6 +52,7 @@ export default function CreateNotebookPage() {
         try {
             const response = await fetch('/api/notebook', {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -51,6 +80,14 @@ export default function CreateNotebookPage() {
             setLoading(false);
         }
     };
+
+    if (authChecking) {
+        return <p>Checking authentication...</p>;
+    }
+
+    if (error && !loading) {
+        return <p className="auth-error">{error}</p>;
+    }
 
     return (
         <div className={styles.notebookPage}>
