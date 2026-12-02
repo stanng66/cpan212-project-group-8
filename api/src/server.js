@@ -1,13 +1,22 @@
+import "dotenv/config";
 import express from "express";
 import notebookRoutes from "./routes/notebookRoutes.js";
 import clueRoutes from "./routes/clueRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import { connectDb } from "./db.js";
+import { sessionMiddleware } from "./session.js";
 
 const app = express();
 
 app.use(express.json());
+
+// middleware session
+app.use(sessionMiddleware);
+
+// auth API routes
+app.use("/api/auth", authRoutes);
 
 // notebook API routes
 app.use("/api/notebook",notebookRoutes);

@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Notebook from "../models/Notebook.js";
+import { checkOwnership } from "../middleware/checkOwnership.js";
 
 const SORT_FIELDS = ["createdAt", "updatedAt", "title"];
 const DEFAULT_LIMIT = 10;
@@ -65,7 +66,8 @@ export async function createNotebookEntry(req, res) {
         const notebookEntry = await Notebook.create({
             title,
             location,
-            content
+            content,
+            createdBy: req.user._id
         });
 
         return res.status(201).json(notebookEntry);
@@ -171,9 +173,7 @@ export async function getNotebookEntryById(req, res) {
 
 // update an existing notebook entry
 export async function updateNotebookEntry(req, res) {
-
     try {
-
 
         const { id } = req.params;
 
@@ -183,9 +183,32 @@ export async function updateNotebookEntry(req, res) {
             });
         }
 
+        const notebookEntry = await Notebook.findById(id);
+
+        if (!notebookEntry) {
+            return res.status(404).json({
+                error: { message: "Notebook entry not found." }
+            });
+        }
+
+        if (!checkOwnership(notebookEntry, req.user)) {
+            return res.status(403).json({
+                error: {message:"Only the owner can modify this entry"}
+            });
+        }
+
         const { title, location, content } = req.body;
 
-        const notebookEntry = await Notebook.findByIdAndUpdate(
+        /* const notebookEntry = await Notebook.findByIdAndUpdate(
+            id,
+            { title, location, content },
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+        );*/
+
+        const updatedNotebookEntry = await Notebook.findByIdAndUpdate(
             id,
             { title, location, content },
             {
@@ -194,15 +217,7 @@ export async function updateNotebookEntry(req, res) {
             }
         );
 
-
-
-        if (!notebookEntry) {
-            return res.status(404).json({
-                error: { message: "Notebook entry not found." }
-            });
-        }
-
-        return res.status(200).json(notebookEntry);
+        return res.status(200).json(updatedNotebookEntry);
     } catch (error) {
         return handleNotebookError(res, error);
     }
@@ -221,13 +236,29 @@ export async function deleteNotebookEntry(req, res) {
             });
         }
 
-        const notebookEntry = await Notebook.findByIdAndDelete(id);
+        /* const notebookEntry = await Notebook.findByIdAndDelete(id);
 
         if (!notebookEntry) {
             return res.status(404).json({
                 error: { message: "Notebook entry not found." }
             });
+        } */
+
+        const notebookEntry = await Notebook.findById(id);
+
+        if (!notebookEntry) {
+            return res.status(404).json({
+                error: {message: "Notebook entry not found."}
+            });
         }
+
+        if (!checkOwnership(notebookEntry, req.user)) {
+            return res.status(403).json({
+                error: {message:"Only the owner can delete this entry"}
+            });
+        }
+
+        await Notebook.findByIdAndDelete(id);
 
         return res.status(204).send();
     } catch (error) {

@@ -12,6 +12,7 @@ function NotebookContent() {
     const queryString = searchParams.toString();
 
     const [entries, setEntries] = useState([]);
+    const [currentUser, setCurrentUser] = useState(null);
     // pagnation search next and filter
     const [pagination, setPagination] = useState({
         page: 1,
@@ -57,6 +58,30 @@ function NotebookContent() {
     };
 
     useEffect(() => {
+        const fetchCurrentUser = async () => {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    setCurrentUser(null);
+                    return;
+                }
+
+                const user = await response.json();
+                setCurrentUser(user);
+
+            } catch (error) {
+                console.error('Failed to get current user:', error);
+                setCurrentUser(null);
+            }
+        };
+
+        fetchCurrentUser();
+    }, []);
+
+    useEffect(() => {
         setSearchInput(searchParams.get('search') || '');
     }, [queryString, searchParams]);
 
@@ -72,7 +97,8 @@ function NotebookContent() {
                     ? `/api/notebook?${queryString}`
                     : '/api/notebook';
                 const response = await fetch(endpoint, {
-                    signal: controller.signal
+                    signal: controller.signal,
+                    credentials: 'include'
                 });
                 const result = await response.json();
 
@@ -138,7 +164,8 @@ function NotebookContent() {
 
         try {
             const response = await fetch(`/api/notebook/${id}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                credentials: 'include'
             });
 
             if (!response.ok) {
@@ -314,14 +341,16 @@ function NotebookContent() {
                                 <p className={styles.location}>Location: {entry.location}</p>
                             </div>
                             <p>{entry.content}</p>
-                            <div className={styles.editDeleteContainer}>
-                                <button className={styles.deleteButton} onClick={() => deleteEntry(entry.id)}>
-                                    Delete
-                                </button>
-                                <Link className={styles.editButton} href={`/notebook/${entry.id}/edit`}>
-                                    Edit
-                                </Link>
-                            </div>
+                            {currentUser?.id === String(entry.createdBy?._id || entry.createdBy) && (
+                                <div className={styles.editDeleteContainer}>
+                                    <button className={styles.deleteButton} onClick={() => deleteEntry(entry.id)}>
+                                        Delete
+                                    </button>
+                                    <Link className={styles.editButton} href={`/notebook/${entry.id}/edit`}>
+                                        Edit
+                                    </Link>
+                                </div>
+                            )}
                             {/* now every entry will show the full content  */}
                             {/* <div className={styles.viewEntry}>
                             <Link href={`/notebook/${entry.id}`}>

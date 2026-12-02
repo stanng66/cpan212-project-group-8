@@ -2,6 +2,7 @@ import { getArtwork } from "../services/artInstitute.js";
 import { getArtworkImage } from "../services/artInstitute.js";
 import Clue from "../models/Clue.js";
 import Character from "../models/Character.js";
+import { checkOwnership } from "../middleware/checkOwnership.js";
 
 // Check if the clue ID is a valid positive integer //
 function validId(id) {
@@ -131,7 +132,8 @@ export async function createClue(req, res) {
 
         const clue = await Clue.create({
             ...req.body,
-            id: newId
+            id: newId,
+            createdBy: req.user._id
         });
 
         res.status(201).json(clue);
@@ -165,6 +167,12 @@ export async function updateClue(req, res) {
         if (!existingClue) {
             return res.status(404).json({
                 error: { message: "Clue not found" }
+            });
+        }
+
+        if (!checkOwnership(existingClue, req.user)) {
+            return res.status(403).json({
+                error: {message:"Only the owner can modify this clue"}
             });
         }
 
@@ -226,7 +234,11 @@ export async function deleteClue(req, res) {
             });
         }
 
-        const clue = await Clue.findOneAndDelete({
+        /* const clue = await Clue.findOneAndDelete({
+            id: Number(id)
+        }); */
+
+        const clue = await Clue.findOne({
             id: Number(id)
         });
 
@@ -235,6 +247,16 @@ export async function deleteClue(req, res) {
                 error: { message: "Clue not found" }
             });
         }
+
+        if (!checkOwnership(clue, req.user)) {
+            return res.status(403).json({
+                error: {message: "Only the owner can delete this clue"}
+            });
+        }
+
+        await Clue.findOneAndDelete({
+            id: Number(id)
+        });
 
         res.json({
             message: "Clue deleted successfully",

@@ -16,12 +16,44 @@ export default function EditNotebookPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-
+    const [authChecking, setAuthChecking] = useState(true);
+    const [authError, setAuthError] = useState('');
 
     useEffect(() => {
+        const checkAuthentication = async () => {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                if (response.status === 401) {
+                    router.replace('/login');
+                    return;
+                }
+
+                if (!response.ok) {
+                    setAuthError('Unable to verify your login.');
+                    setAuthChecking(false);
+                    return;
+                }
+
+                setAuthChecking(false);
+
+            } catch (error) {
+                setAuthError('Unable to check authentication.');
+                setAuthChecking(false);
+            }
+        };
+
+        checkAuthentication();
+    }, [router]);
+
+    useEffect(() => {
+        if (authChecking || authError) return;
         const fetchEntry = async () => {
             try {
-                const response = await fetch(`/api/notebook/${id}`);
+                const response = await fetch(`/api/notebook/${id}`, {credentials: 'include'});
                 const data = await response.json();
 
                 if (!response.ok) {
@@ -42,7 +74,7 @@ export default function EditNotebookPage() {
         };
 
         fetchEntry();
-    }, [id]);
+    }, [id, authChecking, authError]);
 
     const submit = async (event) => {
         event.preventDefault();
@@ -51,6 +83,7 @@ export default function EditNotebookPage() {
         try {
             const response = await fetch(`/api/notebook/${id}`, {
                 method: 'PUT',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -78,6 +111,13 @@ export default function EditNotebookPage() {
         }
     };
 
+    if (authChecking) {
+        return <p>Checking authentication...</p>;
+    }
+
+    if (authError) {
+        return <p className="auth-error">{authError}</p>;
+    }
     
     if (loading) {
         return <p>Loading notebook entry...</p>;

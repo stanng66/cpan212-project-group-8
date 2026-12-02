@@ -1,16 +1,61 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Navigation from "./Navigation";
 import { useInvestigation } from "../../context/investigationContext";
 
 export default function Header() {
-    // const detectiveName = "Detective";
-    // const caseStatus = "Investigating";
-    const { detectiveName, caseStatus } = useInvestigation();    // Uncomment when item 7 (context) is implemented
+  const { detectiveName, caseStatus } = useInvestigation();
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [logoutError, setLogoutError] = useState("");
+  const router = useRouter();
+
+  // Check whether a user is currently signed in.
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch("/api/auth/me", {method: "GET", credentials: "include"});
+        if (response.ok) {
+          const data = await response.json();
+          setUser(data);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error("Authentication check failed:", error);
+        setUser(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+    checkAuth();
+  }, []);
+  
+  // Log out the current user.
+  const handleLogout = async () => {setLogoutError("");
+    try {
+      const response = await fetch("/api/auth/logout", {method: "POST", credentials: "include"});
+      if (!response.ok) {
+        setLogoutError("Logout failed. Please try again.");
+        return;
+      }
+      
+      setUser(null);
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      setLogoutError("An error occurred while logging out.");
+    }
+  };
     
   return (
     <header className="header">
       {/*<h1> <span>Murder Mystery Investigation</span> </h1>*/}
       {/* Navigation sits above the case information */}
-      <Navigation />
+      <Navigation isLoggedIn={!!user} />
 
       <div className="header-info">
         <div className="header-case">
@@ -22,8 +67,30 @@ export default function Header() {
         </div>
 
         <div className="header-detective">
-          <p>{detectiveName}</p>
+          <p>{user? `Welcome, ${user.username}!`: detectiveName}</p>
         </div>
+      </div>
+
+      <div className="header-auth">
+        {authLoading ? (<p>Checking login status...</p>) : user ? (
+        <>
+        <p>Signed in as {user.username}</p>
+          <button type="button" onClick={handleLogout} className="logout-button">Logout</button>
+            </>
+           ) : (
+            <>
+            <p>Not signed in</p>
+          
+            <Link href="/login">Login</Link>
+
+            <Link href="/register">Register</Link>
+          </>
+        )}
+
+        {logoutError && (
+          <p className="auth-error">{logoutError}</p>
+        )}
+
       </div>
     </header>
   );
