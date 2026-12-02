@@ -10,6 +10,6 @@ router.post("/", requireAuth, validateNotebookEntry, createNotebookEntry);
 router.put("/:id", requireAuth, validateNotebookEntry, updateNotebookEntry);
 router.get("/:id", requireAuth, getNotebookEntryById);
 
-router.delete("/:id", deleteNotebookEntry);
+router.delete("/:id", requireAuth, deleteNotebookEntry);
 
 export default router;

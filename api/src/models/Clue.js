@@ -83,6 +83,12 @@ const clueSchema = new mongoose.Schema({
         required: true,
         trim: true,
         maxlength: 300
+    },
+    
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
 });
 
