@@ -3,6 +3,7 @@ import { connectDb } from '../src/db.js';
 import Character from "../src/models/Character.js";
 import Clue from "../src/models/Clue.js";
 import Notebook from "../src/models/Notebook.js";
+import User from "../src/models/User.js";
 
 // ====================
 // Character data
@@ -51,6 +52,8 @@ console.log("Seed script started.");  // temporary place holders
 await Character.deleteMany({});
 await Clue.deleteMany({});
 await Notebook.deleteMany({});
+await User.deleteMany({});
+const seedUser = await User.create({username: "seeduser", email: "seed@example.com", passwordHash: "seed-password-hash"});
 const insertedCharacters = await Character.insertMany(sampleCharacters);
 console.log("Inserted " + insertedCharacters.length + " characters");
 
@@ -75,7 +78,8 @@ const sampleClues = [
         linkedArtworkId: 21533,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,style_title"
+        targetAICAPIMetadataField: "id,title,artist_display,style_title",
+        createdBy: seedUser._id
     },
     {
         id: 2,
@@ -91,7 +95,8 @@ const sampleClues = [
         linkedArtworkId: 187515,
         linkedSuspectId: 7,
         character: insertedCharacters[6]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,inscriptions"
+        targetAICAPIMetadataField: "id,title,artist_display,inscriptions",
+        createdBy: seedUser._id
     },
     {
         id: 3,
@@ -109,7 +114,8 @@ const sampleClues = [
         linkedArtworkId: 28997,
         linkedSuspectId: 5,
         character: insertedCharacters[4]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 4,
@@ -123,7 +129,8 @@ const sampleClues = [
         linkedArtworkId: 40707,
         linkedSuspectId: 2,
         character: insertedCharacters[1]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description,department_title"
+        targetAICAPIMetadataField: "id,title,artist_display,description,department_title",
+        createdBy: seedUser._id
     },
     {
         id: 5,
@@ -137,7 +144,8 @@ const sampleClues = [
         linkedArtworkId: 34351,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 6,
@@ -158,7 +166,8 @@ const sampleClues = [
         linkedArtworkId: 6762,
         linkedSuspectId: 5,
         character: insertedCharacters[4]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 7,
@@ -177,7 +186,8 @@ const sampleClues = [
         linkedArtworkId: 44741,
         linkedSuspectId: 7,
         character: insertedCharacters[6]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 8,
@@ -195,7 +205,8 @@ const sampleClues = [
         linkedArtworkId: 4081,
         linkedSuspectId: 4,
         character: insertedCharacters[3]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 9,
@@ -214,7 +225,8 @@ const sampleClues = [
         linkedArtworkId: 65509,
         linkedSuspectId: 2,
         character: insertedCharacters[1]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 10,
@@ -230,7 +242,8 @@ const sampleClues = [
         linkedArtworkId: 109780,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 11,
@@ -248,7 +261,8 @@ const sampleClues = [
         linkedArtworkId: 15401,
         linkedSuspectId: 4,
         character: insertedCharacters[3]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 12,
@@ -264,7 +278,8 @@ const sampleClues = [
         linkedArtworkId: 118284,
         linkedSuspectId: 6,
         character: insertedCharacters[5]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     }
 ];
 
@@ -278,32 +293,38 @@ const sampleNotebookEntries = [
     {
         location: "Gallery 102",
         title: "Body Found",
-        content: "Bloody footprints found moving away from Gallery 101, leading to the ticket booth at the entrance of the museum. The body was found at 3:21am by James Donavan, Night-Shift Security Supervisor."
+        content: "Bloody footprints found moving away from Gallery 101, leading to the ticket booth at the entrance of the museum. The body was found at 3:21am by James Donavan, Night-Shift Security Supervisor.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Victim Details",
-        content: "Bastien Moreau was stabbed to death with a restoration spatula. Victim's watch was damaged in attempts to run away from his attacker. Time of death revealed to be 1:47am."
+        content: "Bastien Moreau was stabbed to death with a restoration spatula. Victim's watch was damaged in attempts to run away from his attacker. Time of death revealed to be 1:47am.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Bloody Prints on the Security Keypad",
-        content: "Bastien Moreau entered the security passcode on the keypad in the ticket booth and activated the emergency lockdown, sealing all exits and trapping the murderer inside the museum. Security footage from the cameras monitoring the exits showed no one leaving the premises around 1:47am. However, all cameras inside the museum had been disconnected, leaving investigators without footage of the galleries, hallways, or the crime scene itself."
+        content: "Bastien Moreau entered the security passcode on the keypad in the ticket booth and activated the emergency lockdown, sealing all exits and trapping the murderer inside the museum. Security footage from the cameras monitoring the exits showed no one leaving the premises around 1:47am. However, all cameras inside the museum had been disconnected, leaving investigators without footage of the galleries, hallways, or the crime scene itself.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Initial Suspects",
-        content: "Six people were still inside the museum when police arrived. Each had access to the museum and may have had a reason to clash with Bastien Moreau."
+        content: "Six people were still inside the museum when police arrived. Each had access to the museum and may have had a reason to clash with Bastien Moreau.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Julian Croft Background",
-        content: "Recent internal flags were raised regarding unverified acquisition paperwork. Julian Croft has repeatedly clashed with Bastien Moreau over administrative authority boundaries."
+        content: "Recent internal flags were raised regarding unverified acquisition paperwork. Julian Croft has repeatedly clashed with Bastien Moreau over administrative authority boundaries.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Marcus Brennan Profile",
-        content: "Marcus Brennan manages digital archives and collection databases. He has extensive knowledge of security systems and was involved in disagreements with Bastien Moreau over missing documentation."
+        content: "Marcus Brennan manages digital archives and collection databases. He has extensive knowledge of security systems and was involved in disagreements with Bastien Moreau over missing documentation.",
+        createdBy: seedUser._id
     }
 ];
 

@@ -134,7 +134,7 @@ export async function createClue(req, res) {
             ...req.body,
             id: newId,
             createdBy: req.user._id
-        });
+        }); 
 
         res.status(201).json(clue);
     } catch (error) {
