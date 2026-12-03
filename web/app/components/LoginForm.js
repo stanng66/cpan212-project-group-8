@@ -6,6 +6,8 @@ import { useState } from "react";
 export default function LoginForm() {
     const router = useRouter();
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState("");
 
     const handleLogin = async (event) => {
         event.preventDefault();
@@ -15,23 +17,38 @@ export default function LoginForm() {
         const password = form.loginPassword.value;
 
         setError("");
-        
-        const response = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({email,password})
-        });
+        setSuccess("");
+        setLoading(true);
 
-        const data = await response.json();
+        try {
 
-        if (!response.ok) {
-            setError(
-                data.error?.message ??
-                "Login failed"
-            );
-            return;
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(
+                    data.error?.message ??
+                    "Login failed"
+                );
+                return;
+            }
+            setSuccess("Login successful! Redirecting...");
+
+            setTimeout(() => {
+            router.push("/clues");
+            }, 1000); // Redirect after 1 second
+
+        } catch (error) {
+            setError("Unable to log in. Please try again.");
+        } finally {
+            setLoading(false);
         }
-        router.push("/clues");
     };
 
     return (
@@ -55,7 +72,7 @@ export default function LoginForm() {
                     /> */}
 
                     <label htmlFor="loginEmail">Email Address</label>
-                    
+
                     <input
                         id="loginEmail"
                         name="loginEmail"
@@ -66,7 +83,7 @@ export default function LoginForm() {
 
                     <label htmlFor="loginPassword" className="login-password-label"> Password</label>
 
-                    <input 
+                    <input
                         id="loginPassword"
                         name="loginPassword"
                         className="login-password-input"
@@ -78,13 +95,16 @@ export default function LoginForm() {
                     <button id="loginButton"
                         type="submit"
                         className="login-button"
+                        disabled={loading || !!success}
                     >
-                        Login
+                        {loading ? "Logging in..." : "Login"}
                     </button>
 
                 </form>
 
                 {error && (<p className="auth-error">{error}</p>)}
+
+                {success && (<p className="auth-success">{success}</p>)}
 
                 <div className="auth-project">
                     The Curator's Last Shift

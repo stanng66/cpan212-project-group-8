@@ -1,11 +1,72 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Header from "./Header";
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
-  const isPublicPage = pathname === "/" || pathname === "/login" || pathname === "/register";
+  const router = useRouter();
+
+  const [authorizedPath, setAuthorizedPath] = useState(null);
+  const [error, setError] = useState("");
+
+
+  const isPublicPage =
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname === "/register";
+
+  // Check authentication before displaying actual game pages
+  useEffect(() => {
+    let active = true;
+
+    setError("");
+
+    if (isPublicPage) {
+      setAuthorizedPath(null);
+      return;
+    }
+
+    const checkAuth = async () => {
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "include",
+          cache: "no-store"
+        });
+
+        if (!active) return;
+
+        if (response.status === 401) {
+          router.replace("/login");
+        } else if (response.ok) {
+          setAuthorizedPath(pathname);
+        } else {
+          setError("Unable to verify authentication.");
+        }
+
+      } catch (error) {
+        if (active) {
+          setError("Unable to connect to the server.");
+        }
+      }
+    };
+
+    checkAuth();
+
+    return () => {
+      active = false;
+    };
+  }, [pathname, isPublicPage, router]);
+
+  // Prevent protected content from displaying before authentication
+  if (!isPublicPage && authorizedPath !== pathname) {
+    return (
+      <div className="auth-loading">
+        {error || "Checking authentication..."}
+      </div>
+    );
+  }
 
   return (
     <>
