@@ -6,6 +6,7 @@ import { useState } from "react";
 export default function LoginForm() {
     const router = useRouter();
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleLogin = async (event) => {
         event.preventDefault();
@@ -15,23 +16,33 @@ export default function LoginForm() {
         const password = form.loginPassword.value;
 
         setError("");
-        
-        const response = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({email,password})
-        });
+        setLoading(true);
 
-        const data = await response.json();
+        try {
 
-        if (!response.ok) {
-            setError(
-                data.error?.message ??
-                "Login failed"
-            );
-            return;
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(
+                    data.error?.message ??
+                    "Login failed"
+                );
+                return;
+            }
+            router.push("/clues");
+
+        } catch (error) {
+            setError("Unable to log in. Please try again.");
+        } finally {
+            setLoading(false);
         }
-        router.push("/clues");
     };
 
     return (
@@ -55,7 +66,7 @@ export default function LoginForm() {
                     /> */}
 
                     <label htmlFor="loginEmail">Email Address</label>
-                    
+
                     <input
                         id="loginEmail"
                         name="loginEmail"
@@ -66,7 +77,7 @@ export default function LoginForm() {
 
                     <label htmlFor="loginPassword" className="login-password-label"> Password</label>
 
-                    <input 
+                    <input
                         id="loginPassword"
                         name="loginPassword"
                         className="login-password-input"
@@ -78,8 +89,9 @@ export default function LoginForm() {
                     <button id="loginButton"
                         type="submit"
                         className="login-button"
+                        disabled={loading}
                     >
-                        Login
+                        {loading ? "Logging in..." : "Login"}
                     </button>
 
                 </form>
