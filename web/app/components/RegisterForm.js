@@ -6,6 +6,8 @@ import { useState } from "react";
 export default function RegisterForm() {
     const router = useRouter();
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
     const handleRegister = async (event) => {
         event.preventDefault();
 
@@ -15,6 +17,7 @@ export default function RegisterForm() {
         const password = form.registerPassword.value;
 
         setError("");
+        setLoading(true);
 
         try {
             const response = await fetch("/api/auth/register", {
@@ -22,6 +25,7 @@ export default function RegisterForm() {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify({ username, email, password })
             });
 
@@ -39,6 +43,8 @@ export default function RegisterForm() {
             router.push("/clues");
         } catch (error) {
             setError("An error occurred during registration");
+        } finally {
+            setLoading(false);
         }
         // router.push("/clues");
     };
@@ -53,7 +59,7 @@ export default function RegisterForm() {
                 <form id="registerForm" className="register-form" onSubmit={handleRegister}>
                     <label htmlFor="registerUsername" className="register-username-label">Detective Username</label>
 
-                    <input 
+                    <input
                         id="registerUsername"
                         name="registerUsername"
                         className="register-username-input"
@@ -63,7 +69,7 @@ export default function RegisterForm() {
                     />
 
                     <label htmlFor="registerEmail">Email Address</label>
-                    
+
                     <input
                         id="registerEmail"
                         name="registerEmail"
@@ -74,7 +80,7 @@ export default function RegisterForm() {
 
                     <label htmlFor="registerPassword" className="register-password-label"> Password</label>
 
-                    <input 
+                    <input
                         id="registerPassword"
                         name="registerPassword"
                         className="register-password-input"
@@ -82,9 +88,14 @@ export default function RegisterForm() {
                         placeholder="Create password"
                         required
                     />
+                    
+                    {/* Password requirement hint */}
+                    <p className="auth-hint">
+                        Password must be at least 8 characters.
+                    </p>
 
-                    <button id="registerButton" type="submit" className="register-button">
-                        Create Account & Start Investigation
+                    <button id="registerButton" type="submit" className="register-button" disabled={loading}>
+                        {loading ? "Creating Account..." : "Create Account & Start Investigation"}
                     </button>
 
                 </form>
