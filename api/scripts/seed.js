@@ -287,7 +287,7 @@ const insertedClues = await Clue.insertMany(sampleClues);
 console.log("Inserted " + insertedClues.length + " clues");
 
 // ====================
-// Notebook data
+// Notebook data (paginated entries)
 // ====================
 const sampleNotebookEntries = [
     {
@@ -324,6 +324,120 @@ const sampleNotebookEntries = [
         location: "Gallery 102",
         title: "Marcus Brennan Profile",
         content: "Marcus Brennan manages digital archives and collection databases. He has extensive knowledge of security systems and was involved in disagreements with Bastien Moreau over missing documentation.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Ferry Ticket Analysis",
+        content: "The recovered ferry ticket documents travel from England to France on October 23. The notation FJ-01 appears written on the reverse side. A partial fingerprint and blue-coloured residue were preserved for later comparison.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Bird code discovered",
+        content: "Hidden writing among the three birds reveal a message. The notation may function as a password connected to the protected access code.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Perfume residue Observation",
+        content: "A floral scent was detected near the lower edge of the frame. Trace samples were collected for possible comparison with suspects and museum materials.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Acquisition Symbol",
+        content: "UV light revealed a Hidden UV stamp on a bowl's surface consisting of handwritten annotations matching a symbol on a couple acquisition records.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Conflicted Time",
+        content: "Markings on a bowl consists restoration layer concealing an unregistered inventory code: UK-10-23.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Blue Paint Residue",
+        content: "Tiny markings hidden in fish-scale patterns spell FJ-04. Added after original glazing.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Hidden Password",
+        content: "Small concealed note behind artwork display label containing the second code unlocks access logs. Restricted system accessed at 1:47 AM, October 24.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Fingerprint Found on Key",
+        content: "Key from restricted area has a partial print that may match the ferry ticket.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Conflicting Witness Statement",
+        content: "Hidden invitation within a tables decorative details confirms a private gathering on October 23 at 11:40 PM. Discoveries are photographed for further examination.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "The Snowy Footprint",
+        content: "Distinctive tread pattern with salt and gravel traces on the snowy landscape. Compare with museum entrances.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "Cleaning Chemical",
+        content: "Bleached painting frame and cleaning-agent residue suggest recent chemical treatment.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "The Next Shipment",
+        content: "Hidden note reveals another ferry shipment from England to France on October 24. Marked FJ-07.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Victim Bastien Moreau",
+        content: "Bastien Moreau served as a senior museum administrator and maintained oversight of acquisitions, documentation, and exhibition operations. Several documented disputes indicate that Bastien disagreed with staff regarding missing records, acquisition paperwork, and access to restricted museum information.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Dr. Elena Rostova Background",
+        content: "Dr. Elena Rostova possessed knowledge of conservation methods and restoration materials. Suspected with altering surfaces, restoration compoints and preservation wor.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Julian Croft work relations and activities",
+        content: "Julian Croft is related to founder of the museum but recent external audits, unverified paper work and tense relations with Bastien raised concerns.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Arthur Boucher frustrations and paperwork",
+        content: "Arthur Boucher voiced complaints and frustrration about the curatorial team and work load may be a acause for concern. On top of risk to operational failure do to other suspects work.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Marcus Brennan work practices",
+        content: "Reulctant to raise concerns, personal backups of sensitive records, little interest with interactions, and several disagreements with victim Bastien over documentation and files.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Chloe Sterling Interview Summary",
+        content: "Chloe Sterling's work frequently involved gallery layouts and exhibition planning. Investigators should compare her movements to the documented timeline.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "James Donavan Security Review",
+        content: "James Donavan was responsible for overnight security and discovered the victim. Security logs and patrol records require additional review.",
         createdBy: seedUser._id
     }
 ];
