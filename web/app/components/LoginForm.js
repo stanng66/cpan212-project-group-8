@@ -7,6 +7,7 @@ export default function LoginForm() {
     const router = useRouter();
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState("");
 
     const handleLogin = async (event) => {
         event.preventDefault();
@@ -16,6 +17,7 @@ export default function LoginForm() {
         const password = form.loginPassword.value;
 
         setError("");
+        setSuccess("");
         setLoading(true);
 
         try {
@@ -36,7 +38,11 @@ export default function LoginForm() {
                 );
                 return;
             }
+            setSuccess("Login successful! Redirecting...");
+
+            setTimeout(() => {
             router.push("/clues");
+            }, 1000); // Redirect after 1 second
 
         } catch (error) {
             setError("Unable to log in. Please try again.");
@@ -89,7 +95,7 @@ export default function LoginForm() {
                     <button id="loginButton"
                         type="submit"
                         className="login-button"
-                        disabled={loading}
+                        disabled={loading || !!success}
                     >
                         {loading ? "Logging in..." : "Login"}
                     </button>
@@ -97,6 +103,8 @@ export default function LoginForm() {
                 </form>
 
                 {error && (<p className="auth-error">{error}</p>)}
+
+                {success && (<p className="auth-success">{success}</p>)}
 
                 <div className="auth-project">
                     The Curator's Last Shift

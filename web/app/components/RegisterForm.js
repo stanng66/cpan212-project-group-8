@@ -7,6 +7,7 @@ export default function RegisterForm() {
     const router = useRouter();
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState("");
 
     const handleRegister = async (event) => {
         event.preventDefault();
@@ -17,6 +18,7 @@ export default function RegisterForm() {
         const password = form.registerPassword.value;
 
         setError("");
+        setSuccess("");
         setLoading(true);
 
         try {
@@ -39,8 +41,13 @@ export default function RegisterForm() {
                 return;
             }
 
-            // Redirect after successful registration
-            router.push("/clues");
+            // Display succes message before redirecting
+            setSuccess("Registration successful! Redirecting...");
+
+            setTimeout(() => {
+                router.push("/clues");
+            }, 1000); // Redirect after 1 second
+
         } catch (error) {
             setError("An error occurred during registration");
         } finally {
@@ -94,13 +101,15 @@ export default function RegisterForm() {
                         Password must be at least 8 characters.
                     </p>
 
-                    <button id="registerButton" type="submit" className="register-button" disabled={loading}>
+                    <button id="registerButton" type="submit" className="register-button" disabled={loading || !!success}>
                         {loading ? "Creating Account..." : "Create Account & Start Investigation"}
                     </button>
 
                 </form>
 
                 {error && (<p className="auth-error">{error}</p>)}
+
+                {success && (<p className="auth-success">{success}</p>)}
 
                 <div className="auth-project">
                     The Curator's Last Shift
