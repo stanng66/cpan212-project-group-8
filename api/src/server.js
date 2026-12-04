@@ -7,10 +7,14 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import { connectDb } from "./db.js";
 import { sessionMiddleware } from "./session.js";
+import helmet from "helmet";
 
 const app = express();
 
 app.use(express.json());
+
+// Helmet() applied
+app.use(helmet());
 
 // middleware session
 app.use(sessionMiddleware);

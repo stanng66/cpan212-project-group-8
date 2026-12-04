@@ -106,7 +106,7 @@ export async function login(req, res) {
             return res.status(400).json({error: { message: "Please provide a valid email address" }});
         }
         
-        const user = await User.findOne({ email: normalizedEmail });
+        const user = await User.findOne({ email: normalizedEmail }).select("+passwordHash");
 
         if (!user) {
             return invalidResponse();

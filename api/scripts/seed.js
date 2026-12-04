@@ -3,6 +3,7 @@ import { connectDb } from '../src/db.js';
 import Character from "../src/models/Character.js";
 import Clue from "../src/models/Clue.js";
 import Notebook from "../src/models/Notebook.js";
+import User from "../src/models/User.js";
 
 // ====================
 // Character data
@@ -51,6 +52,8 @@ console.log("Seed script started.");  // temporary place holders
 await Character.deleteMany({});
 await Clue.deleteMany({});
 await Notebook.deleteMany({});
+await User.deleteMany({});
+const seedUser = await User.create({username: "seeduser", email: "seed@example.com", passwordHash: "placeholder-hash"});
 const insertedCharacters = await Character.insertMany(sampleCharacters);
 console.log("Inserted " + insertedCharacters.length + " characters");
 
@@ -75,7 +78,8 @@ const sampleClues = [
         linkedArtworkId: 21533,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,style_title"
+        targetAICAPIMetadataField: "id,title,artist_display,style_title",
+        createdBy: seedUser._id
     },
     {
         id: 2,
@@ -91,7 +95,8 @@ const sampleClues = [
         linkedArtworkId: 187515,
         linkedSuspectId: 7,
         character: insertedCharacters[6]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,inscriptions"
+        targetAICAPIMetadataField: "id,title,artist_display,inscriptions",
+        createdBy: seedUser._id
     },
     {
         id: 3,
@@ -109,7 +114,8 @@ const sampleClues = [
         linkedArtworkId: 28997,
         linkedSuspectId: 5,
         character: insertedCharacters[4]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 4,
@@ -123,7 +129,8 @@ const sampleClues = [
         linkedArtworkId: 40707,
         linkedSuspectId: 2,
         character: insertedCharacters[1]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description,department_title"
+        targetAICAPIMetadataField: "id,title,artist_display,description,department_title",
+        createdBy: seedUser._id
     },
     {
         id: 5,
@@ -137,7 +144,8 @@ const sampleClues = [
         linkedArtworkId: 34351,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 6,
@@ -158,7 +166,8 @@ const sampleClues = [
         linkedArtworkId: 6762,
         linkedSuspectId: 5,
         character: insertedCharacters[4]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 7,
@@ -177,7 +186,8 @@ const sampleClues = [
         linkedArtworkId: 44741,
         linkedSuspectId: 7,
         character: insertedCharacters[6]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 8,
@@ -195,7 +205,8 @@ const sampleClues = [
         linkedArtworkId: 4081,
         linkedSuspectId: 4,
         character: insertedCharacters[3]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 9,
@@ -214,7 +225,8 @@ const sampleClues = [
         linkedArtworkId: 65509,
         linkedSuspectId: 2,
         character: insertedCharacters[1]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 10,
@@ -230,7 +242,8 @@ const sampleClues = [
         linkedArtworkId: 109780,
         linkedSuspectId: 3,
         character: insertedCharacters[2]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display,description",
+        createdBy: seedUser._id
     },
     {
         id: 11,
@@ -248,7 +261,8 @@ const sampleClues = [
         linkedArtworkId: 15401,
         linkedSuspectId: 4,
         character: insertedCharacters[3]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,medium_display"
+        targetAICAPIMetadataField: "id,title,artist_display,medium_display",
+        createdBy: seedUser._id
     },
     {
         id: 12,
@@ -264,7 +278,8 @@ const sampleClues = [
         linkedArtworkId: 118284,
         linkedSuspectId: 6,
         character: insertedCharacters[5]._id,
-        targetAICAPIMetadataField: "id,title,artist_display,description"
+        targetAICAPIMetadataField: "id,title,artist_display,description",
+        createdBy: seedUser._id
     }
 ];
 
@@ -272,38 +287,158 @@ const insertedClues = await Clue.insertMany(sampleClues);
 console.log("Inserted " + insertedClues.length + " clues");
 
 // ====================
-// Notebook data
+// Notebook data (paginated entries)
 // ====================
 const sampleNotebookEntries = [
     {
         location: "Gallery 102",
         title: "Body Found",
-        content: "Bloody footprints found moving away from Gallery 101, leading to the ticket booth at the entrance of the museum. The body was found at 3:21am by James Donavan, Night-Shift Security Supervisor."
+        content: "Bloody footprints found moving away from Gallery 101, leading to the ticket booth at the entrance of the museum. The body was found at 3:21am by James Donavan, Night-Shift Security Supervisor.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Victim Details",
-        content: "Bastien Moreau was stabbed to death with a restoration spatula. Victim's watch was damaged in attempts to run away from his attacker. Time of death revealed to be 1:47am."
+        content: "Bastien Moreau was stabbed to death with a restoration spatula. Victim's watch was damaged in attempts to run away from his attacker. Time of death revealed to be 1:47am.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Bloody Prints on the Security Keypad",
-        content: "Bastien Moreau entered the security passcode on the keypad in the ticket booth and activated the emergency lockdown, sealing all exits and trapping the murderer inside the museum. Security footage from the cameras monitoring the exits showed no one leaving the premises around 1:47am. However, all cameras inside the museum had been disconnected, leaving investigators without footage of the galleries, hallways, or the crime scene itself."
+        content: "Bastien Moreau entered the security passcode on the keypad in the ticket booth and activated the emergency lockdown, sealing all exits and trapping the murderer inside the museum. Security footage from the cameras monitoring the exits showed no one leaving the premises around 1:47am. However, all cameras inside the museum had been disconnected, leaving investigators without footage of the galleries, hallways, or the crime scene itself.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Initial Suspects",
-        content: "Six people were still inside the museum when police arrived. Each had access to the museum and may have had a reason to clash with Bastien Moreau."
+        content: "Six people were still inside the museum when police arrived. Each had access to the museum and may have had a reason to clash with Bastien Moreau.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Julian Croft Background",
-        content: "Recent internal flags were raised regarding unverified acquisition paperwork. Julian Croft has repeatedly clashed with Bastien Moreau over administrative authority boundaries."
+        content: "Recent internal flags were raised regarding unverified acquisition paperwork. Julian Croft has repeatedly clashed with Bastien Moreau over administrative authority boundaries.",
+        createdBy: seedUser._id
     },
     {
         location: "Gallery 102",
         title: "Marcus Brennan Profile",
-        content: "Marcus Brennan manages digital archives and collection databases. He has extensive knowledge of security systems and was involved in disagreements with Bastien Moreau over missing documentation."
+        content: "Marcus Brennan manages digital archives and collection databases. He has extensive knowledge of security systems and was involved in disagreements with Bastien Moreau over missing documentation.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Ferry Ticket Analysis",
+        content: "The recovered ferry ticket documents travel from England to France on October 23. The notation FJ-01 appears written on the reverse side. A partial fingerprint and blue-coloured residue were preserved for later comparison.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Bird code discovered",
+        content: "Hidden writing among the three birds reveal a message. The notation may function as a password connected to the protected access code.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 107",
+        title: "Perfume residue Observation",
+        content: "A floral scent was detected near the lower edge of the frame. Trace samples were collected for possible comparison with suspects and museum materials.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Acquisition Symbol",
+        content: "UV light revealed a Hidden UV stamp on a bowl's surface consisting of handwritten annotations matching a symbol on a couple acquisition records.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Conflicted Time",
+        content: "Markings on a bowl consists restoration layer concealing an unregistered inventory code: UK-10-23.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 143",
+        title: "Blue Paint Residue",
+        content: "Tiny markings hidden in fish-scale patterns spell FJ-04. Added after original glazing.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Hidden Password",
+        content: "Small concealed note behind artwork display label containing the second code unlocks access logs. Restricted system accessed at 1:47 AM, October 24.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Fingerprint Found on Key",
+        content: "Key from restricted area has a partial print that may match the ferry ticket.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 206",
+        title: "Conflicting Witness Statement",
+        content: "Hidden invitation within a tables decorative details confirms a private gathering on October 23 at 11:40 PM. Discoveries are photographed for further examination.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "The Snowy Footprint",
+        content: "Distinctive tread pattern with salt and gravel traces on the snowy landscape. Compare with museum entrances.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "Cleaning Chemical",
+        content: "Bleached painting frame and cleaning-agent residue suggest recent chemical treatment.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 272",
+        title: "The Next Shipment",
+        content: "Hidden note reveals another ferry shipment from England to France on October 24. Marked FJ-07.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Victim Bastien Moreau",
+        content: "Bastien Moreau served as a senior museum administrator and maintained oversight of acquisitions, documentation, and exhibition operations. Several documented disputes indicate that Bastien disagreed with staff regarding missing records, acquisition paperwork, and access to restricted museum information.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Dr. Elena Rostova Background",
+        content: "Dr. Elena Rostova possessed knowledge of conservation methods and restoration materials. Suspected with altering surfaces, restoration compoints and preservation wor.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Julian Croft work relations and activities",
+        content: "Julian Croft is related to founder of the museum but recent external audits, unverified paper work and tense relations with Bastien raised concerns.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Arthur Boucher frustrations and paperwork",
+        content: "Arthur Boucher voiced complaints and frustrration about the curatorial team and work load may be a acause for concern. On top of risk to operational failure do to other suspects work.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Marcus Brennan work practices",
+        content: "Reulctant to raise concerns, personal backups of sensitive records, little interest with interactions, and several disagreements with victim Bastien over documentation and files.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "Chloe Sterling Interview Summary",
+        content: "Chloe Sterling's work frequently involved gallery layouts and exhibition planning. Investigators should compare her movements to the documented timeline.",
+        createdBy: seedUser._id
+    },
+    {
+        location: "Gallery 102",
+        title: "James Donavan Security Review",
+        content: "James Donavan was responsible for overnight security and discovered the victim. Security logs and patrol records require additional review.",
+        createdBy: seedUser._id
     }
 ];
 
