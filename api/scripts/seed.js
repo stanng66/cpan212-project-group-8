@@ -53,7 +53,7 @@ await Character.deleteMany({});
 await Clue.deleteMany({});
 await Notebook.deleteMany({});
 await User.deleteMany({});
-const seedUser = await User.create({username: "seeduser", email: "seed@example.com", passwordHash: "seed-password-hash"});
+const seedUser = await User.create({username: "seeduser", email: "seed@example.com", passwordHash: "placeholder-hash"});
 const insertedCharacters = await Character.insertMany(sampleCharacters);
 console.log("Inserted " + insertedCharacters.length + " characters");
 
