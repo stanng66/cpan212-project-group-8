@@ -6,17 +6,26 @@ const notebookSchema = new mongoose.Schema(
         title: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
+            minlength: [3, "Title must be at least 3 characters long"],
+            maxlength: [150, "Title cannot exceed 150 characters"],
+            cast: false
         },
         location: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
+            minlength: [3, "Location must be at least 3 characters long"],
+            maxlength: [150, "Location cannot exceed 150 characters"],
+            cast: false
         },
         content: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
+            minlength: [3, "Content must be at least 3 characters long"],   
+            maxlength: [2000, "Content cannot exceed 2000 characters"],
+            cast: false
         },
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,
