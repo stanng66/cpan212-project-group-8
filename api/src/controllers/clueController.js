@@ -182,6 +182,7 @@ export async function updateClue(req, res) {
         delete updates.id;
         delete updates._id;
         delete updates.character;
+        delete updates.createdBy;
 
         if (updates.linkedSuspectId !== undefined) {
             const character = await Character.findOne({
