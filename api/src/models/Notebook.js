@@ -23,7 +23,7 @@ const notebookSchema = new mongoose.Schema(
             type: String,
             required: true,
             trim: true,
-            minlength: [3, "Content must be at least 3 characters long"],   
+            minlength: [10, "Content must be at least 10 characters long"],
             maxlength: [2000, "Content cannot exceed 2000 characters"],
             cast: false
         },
