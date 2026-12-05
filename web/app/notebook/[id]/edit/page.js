@@ -14,7 +14,10 @@ export default function EditNotebookPage() {
     const [content, setContent] = useState('');
 
     const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
+    const [loadError, setLoadError] = useState('');
+    const [fieldErrors, setFieldErrors] = useState({});
 
     const [authChecking, setAuthChecking] = useState(true);
     const [authError, setAuthError] = useState('');
@@ -52,8 +55,17 @@ export default function EditNotebookPage() {
     useEffect(() => {
         if (authChecking || authError) return;
         const fetchEntry = async () => {
+            setLoading(true);
+            setLoadError('');
+
             try {
-                const response = await fetch(`/api/notebook/${id}`, {credentials: 'include'});
+                const response = await fetch(`/api/notebook/${id}`, { credentials: 'include' });
+
+                if (response.status === 401) {
+                    router.replace('/login');
+                    return;
+                }
+
                 const data = await response.json();
 
                 if (!response.ok) {
@@ -67,18 +79,20 @@ export default function EditNotebookPage() {
                 setContent(data.content);
 
             } catch (err) {
-                setError(err.message);
+                setLoadError(err.message);
             } finally {
                 setLoading(false);
             }
         };
 
         fetchEntry();
-    }, [id, authChecking, authError]);
+    }, [id, authChecking, authError, router]);
 
     const submit = async (event) => {
         event.preventDefault();
         setError('');
+        setFieldErrors({});
+        setSaving(true);
 
         try {
             const response = await fetch(`/api/notebook/${id}`, {
@@ -95,19 +109,39 @@ export default function EditNotebookPage() {
             });
             const data = await response.json();
 
+            if (response.status === 401) {
+                router.replace('/login');
+                return;
+            }
+
             if (!response.ok) {
-                throw new Error(
+                const errors = {};
+
+                // Store individual validation errors
+                if (Array.isArray(data.error?.details)) {
+                    data.error.details.forEach((detail) => {
+                        errors[detail.field] = detail.message;
+                    });
+                }
+
+                setFieldErrors(errors);
+
+                setError(
                     typeof data.error === 'string'
                         ? data.error
                         : data.error?.message || 'Failed to update notebook entry.'
                 );
+
+                return;
             }
 
             router.push('/notebook');
 
-        
+
         } catch (err) {
             setError(err.message);
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -118,94 +152,106 @@ export default function EditNotebookPage() {
     if (authError) {
         return <p className="auth-error">{authError}</p>;
     }
-    
+
     if (loading) {
         return <p>Loading notebook entry...</p>;
     }
 
-    if (error && !title && !content) {
-        return <p>Error: {error}</p>;
+    if (loadError) {
+        return <p className={styles.notebookFieldError}>{loadError}</p>;
     }
 
     return (
         <div className={styles.notebookPage}>
             <div className={styles.leftPage}>
 
-            <form onSubmit={submit}>
+                <form
+                    id="editNotebookForm"
+                    onSubmit={submit}
+                    noValidate
+                >
 
-                <div className={styles.titleLocationContainer}>
 
-                    <div>
+                    <div className={styles.titleLocationContainer}>
 
-                        <textarea
-                        className={styles.editTitle}
-                            id="title"
-                            type="text"
-                            value={title}
-                            onChange={(event) => setTitle(event.target.value)}
-                            required
-                        />
-                        <div className={styles.titleLocation}>
-                            <h2 className={styles.title}>Location</h2>
+                        <div>
 
-                            <div className={styles.locationOptions}>
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="location"
-                                        value="Gallery 107"
-                                        checked={location === 'Gallery 107'}
-                                        onChange={(event) => setLocation(event.target.value)}
-                                        required
-                                    />
-                                    Gallery 107
-                                </label>
+                            <textarea
+                                className={styles.editTitle}
+                                id="title"
+                                value={title}
+                                onChange={(event) => setTitle(event.target.value)}
+                                required
+                            />
 
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="location"
-                                        value="Gallery 143"
-                                        checked={location === 'Gallery 143'}
-                                        onChange={(event) => setLocation(event.target.value)}
-                                    />
-                                    Gallery 143
-                                </label>
+                            {fieldErrors.title && (
+                                <p className={styles.notebookFieldError}>
+                                    {fieldErrors.title}
+                                </p>
+                            )}
 
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="location"
-                                        value="Gallery 206"
-                                        checked={location === 'Gallery 206'}
-                                        onChange={(event) => setLocation(event.target.value)}
-                                    />
-                                    Gallery 206
-                                </label>
+                            <div className={styles.titleLocation}>
+                                <h2 className={styles.title}>Location</h2>
 
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="location"
-                                        value="Gallery 272"
-                                        checked={location === 'Gallery 272'}
-                                        onChange={(event) => setLocation(event.target.value)}
-                                    />
-                                    Gallery 272
-                                </label>
+                                <div className={styles.locationOptions}>
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="location"
+                                            value="Gallery 107"
+                                            checked={location === 'Gallery 107'}
+                                            onChange={(event) => setLocation(event.target.value)}
+                                            required
+                                        />
+                                        Gallery 107
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="location"
+                                            value="Gallery 143"
+                                            checked={location === 'Gallery 143'}
+                                            onChange={(event) => setLocation(event.target.value)}
+                                        />
+                                        Gallery 143
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="location"
+                                            value="Gallery 206"
+                                            checked={location === 'Gallery 206'}
+                                            onChange={(event) => setLocation(event.target.value)}
+                                        />
+                                        Gallery 206
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="location"
+                                            value="Gallery 272"
+                                            checked={location === 'Gallery 272'}
+                                            onChange={(event) => setLocation(event.target.value)}
+                                        />
+                                        Gallery 272
+                                    </label>
+                                </div>
+
+                                {fieldErrors.location && (
+                                    <p className={styles.notebookFieldError}>
+                                        {fieldErrors.location}
+                                    </p>
+                                )}
+
                             </div>
-                            
-
                         </div>
-
                     </div>
 
-                </div>
-
-                {error && <p>{error}</p>}
-                        <div className={styles.museumLogo}></div>
-
-            </form>
+                    <div className={styles.museumLogo}></div>
+                </form>
 
             </div>
 
@@ -214,23 +260,43 @@ export default function EditNotebookPage() {
             <div className={styles.rightPage}>
 
 
-                    <div className={styles.textSpace}> 
-                        <h1 className={styles.entryTitle}>Notebook</h1>
+                <div className={styles.textSpace}>
+                    <h1 className={styles.entryTitle}>Notebook</h1>
 
-                        <textarea  rows="13" cols="60"
-                            id="content"
-                            value={content}
-                            onChange={(event) => setContent(event.target.value)}
-                            required
-                        />
-                <button className={styles.submitButton} type="submit">
-                    Save Changes
-                </button>
-                    </div>
-                
+                    <textarea
+                        rows="13"
+                        cols="60"
+                        id="content"
+                        value={content}
+                        onChange={(event) => setContent(event.target.value)}
+                        form="editNotebookForm"
+                        required
+                    />
+
+                    {fieldErrors.content && (
+                        <p className={styles.notebookFieldError}>
+                            {fieldErrors.content}
+                        </p>
+                    )}
+
+                    {error && (
+                        <p className={styles.notebookFieldError}>
+                            {error}
+                        </p>
+                    )}
+
+
+                    <button
+                        className={styles.submitButton}
+                        type="submit"
+                        form="editNotebookForm"
+                        disabled={saving}
+                    >
+                        {saving ? "Saving..." : "Save Changes"}
+                    </button>
+
+                </div>
             </div>
         </div>
-
-        
     );
 }
