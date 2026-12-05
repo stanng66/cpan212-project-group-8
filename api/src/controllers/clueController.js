@@ -133,6 +133,7 @@ export async function createClue(req, res) {
         const clue = await Clue.create({
             ...req.body,
             id: newId,
+            character: character._id,
             createdBy: req.user._id
         }); 
 
