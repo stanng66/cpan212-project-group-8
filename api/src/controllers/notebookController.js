@@ -61,7 +61,7 @@ function handleNotebookError(res, error) {
 // create a notebook entry in MongoDB
 export async function createNotebookEntry(req, res) {
     try {
-        const { title, location, content } = req.body;
+        const { title, location, content } = req.body ?? {};
 
         const notebookEntry = await Notebook.create({
             title,
@@ -86,11 +86,26 @@ export async function getNotebookEntries(req, res) {
             ? req.query.location.trim()
             : "";
         const requestedSort = req.query.sortBy;
-        const sortBy = SORT_FIELDS.includes(requestedSort)
-            ? requestedSort
-            : "createdAt";
+
+       // Reject invalid sortBy values and return a 400 Bad Request response with an error message.
+        if (requestedSort !== undefined && !SORT_FIELDS.includes(requestedSort)) {
+            return res.status(400).json({
+                error: {
+                    message: "Invalid sortBy value.",
+                    details: [
+                        {
+                            field: "sortBy",
+                            message: "Allowed values are createdAt, updatedAt and title."
+                        }
+                    ]
+                }
+            });
+        }
+
+        const sortBy = requestedSort ?? "createdAt";
         const order = req.query.order === "asc" ? 1 : -1;
         const page = positiveInteger(req.query.page, 1);
+
         const limit = Math.min(
             positiveInteger(req.query.limit, DEFAULT_LIMIT),
             MAX_LIMIT
@@ -193,7 +208,7 @@ export async function updateNotebookEntry(req, res) {
 
         if (!checkOwnership(notebookEntry, req.user)) {
             return res.status(403).json({
-                error: {message:"Only the owner can modify this entry"}
+                error: { message: "Only the owner can modify this entry" }
             });
         }
 
@@ -208,14 +223,11 @@ export async function updateNotebookEntry(req, res) {
             }
         );*/
 
-        const updatedNotebookEntry = await Notebook.findByIdAndUpdate(
-            id,
-            { title, location, content },
-            {
-                returnDocument: "after",
-                runValidators: true
-            }
-        );
+        notebookEntry.title = title;
+        notebookEntry.location = location;
+        notebookEntry.content = content;
+
+        const updatedNotebookEntry = await notebookEntry.save();
 
         return res.status(200).json(updatedNotebookEntry);
     } catch (error) {
@@ -248,13 +260,13 @@ export async function deleteNotebookEntry(req, res) {
 
         if (!notebookEntry) {
             return res.status(404).json({
-                error: {message: "Notebook entry not found."}
+                error: { message: "Notebook entry not found." }
             });
         }
 
         if (!checkOwnership(notebookEntry, req.user)) {
             return res.status(403).json({
-                error: {message:"Only the owner can delete this entry"}
+                error: { message: "Only the owner can delete this entry" }
             });
         }
 

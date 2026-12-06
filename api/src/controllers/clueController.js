@@ -133,6 +133,7 @@ export async function createClue(req, res) {
         const clue = await Clue.create({
             ...req.body,
             id: newId,
+            character: character._id,
             createdBy: req.user._id
         }); 
 
@@ -181,6 +182,7 @@ export async function updateClue(req, res) {
         delete updates.id;
         delete updates._id;
         delete updates.character;
+        delete updates.createdBy;
 
         if (updates.linkedSuspectId !== undefined) {
             const character = await Character.findOne({

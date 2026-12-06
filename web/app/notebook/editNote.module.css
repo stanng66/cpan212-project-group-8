@@ -292,3 +292,17 @@ cursor:pointer;
     
 }
 
+/* Validation error messages */
+.notebookFieldError {
+    color: #7a0000;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 20px;
+}
+
+/* Disabled submit button */
+.submitButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+

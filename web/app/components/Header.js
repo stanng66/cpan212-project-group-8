@@ -11,13 +11,19 @@ export default function Header() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [logoutError, setLogoutError] = useState("");
+  const [logoutLoading, setLogoutLoading] = useState(false);
   const router = useRouter();
 
   // Check whether a user is currently signed in.
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch("/api/auth/me", {method: "GET", credentials: "include"});
+        const response = await fetch("/api/auth/me", {
+          method: "GET", 
+          credentials: "include", 
+          cache: "no-store"
+        });
+
         if (response.ok) {
           const data = await response.json();
           setUser(data);
@@ -35,19 +41,28 @@ export default function Header() {
   }, []);
   
   // Log out the current user.
-  const handleLogout = async () => {setLogoutError("");
+  const handleLogout = async () => {
+    setLogoutError("");
+    setLogoutLoading(true);
+
     try {
-      const response = await fetch("/api/auth/logout", {method: "POST", credentials: "include"});
+      const response = await fetch("/api/auth/logout", {
+        method: "POST", 
+        credentials: "include"
+      });
+
       if (!response.ok) {
         setLogoutError("Logout failed. Please try again.");
         return;
       }
       
       setUser(null);
-      router.push("/login");
+      router.replace("/login");
       router.refresh();
     } catch (error) {
       setLogoutError("An error occurred while logging out.");
+    } finally {
+      setLogoutLoading(false);
     }
   };
     
@@ -75,7 +90,13 @@ export default function Header() {
         {authLoading ? (<p>Checking login status...</p>) : user ? (
         <>
         <p>Signed in as {user.username}</p>
-          <button type="button" onClick={handleLogout} className="logout-button">Logout</button>
+          <button 
+          type="button" 
+          onClick={handleLogout} 
+          className="logout-button"
+          disabled={logoutLoading}>
+          {logoutLoading ? "Logging out..." : "Logout"}
+        </button>
             </>
            ) : (
             <>
