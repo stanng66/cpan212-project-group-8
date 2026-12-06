@@ -23,7 +23,7 @@
 ## Table of endpoints
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | /api/notebook | Retrieves all notebook entries. |
+| GET | /api/notebook | Retrieves notebook entries with filtering, searching, sorting and pagination. |
 | GET | /api/notebook/:id | Retrieves a specific notebook entry by ID. |
 | POST | /api/notebook | Creates a new notebook entry. |
 | PUT | /api/notebook/:id | Updates an existing notebook entry.|
@@ -33,6 +33,22 @@
 | POST | /api/clues | Creates a new clue. |
 | PUT | /api/clues/:id | Updates an existing clue. |
 | DELETE | /api/clues/:id | Deletes a clue by its ID. |
+
+---
+## Notebook Query Parameters
+
+The GET /api/notebook endpoint supports searching, filtering, sorting and pagination.
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| search | Searches notebook titles and content (maximum 100 characters). | Empty |
+| location | Filters entries by gallery location. Use all to display all locations. | all |
+| sortBy | Sorts entries by createdAt, updatedAt or title. | createdAt |
+| order | Sorts entries in ascending (asc) or descending (desc) order. | desc |
+| page | Specifies the page number. | 1 |
+| limit | Specifies the number of entries per page (maximum 50). | 10 |
+
+An invalid sortBy value returns a 400 Bad Request response.
 
 ---
 ## Testing
@@ -83,6 +99,7 @@ curl -i -X POST http://localhost:4000/api/notebook \
 #7. Get one clue by ID (GET /api/clues/:id)
    curl -X GET http://localhost:4000/api/clues/1
    Expected status response: 200
+```
 
 ```bash
 #8. Get a clue that does NOT exist (404)
@@ -172,4 +189,42 @@ curl -i -X PUT http://localhost:4000/api/notebook/does-not-exist \
 curl -i -X DELETE http://localhost:4000/api/notebook/does-not-exist
 
 Expected status response: 404
+```
+
+## Notebook Query Parameter Testing
+
+```bash
+#18. Search notebook entries
+curl -i "http://localhost:4000/api/notebook?search=fingerprint"
+# Expected status response: 200
+```
+
+```bash
+#19. Filter notebook entries by location
+curl -i "http://localhost:4000/api/notebook?location=Gallery%20107"
+# Expected status response: 200
+```
+
+```bash
+#20. Sort notebook entries by title
+curl -i "http://localhost:4000/api/notebook?sortBy=title&order=asc"
+# Expected status response: 200
+```
+
+```bash
+#21. Test notebook pagination
+curl -i "http://localhost:4000/api/notebook?page=2&limit=10"
+# Expected status response: 200
+```
+
+```bash
+#22. Test an invalid sortBy value
+curl -i "http://localhost:4000/api/notebook?sortBy=invalid"
+# Expected status response: 400
+```
+
+```bash
+#23. Combine filtering, sorting and pagination
+curl -i "http://localhost:4000/api/notebook?location=Gallery%20107&sortBy=title&order=asc&page=1&limit=5"
+# Expected status response: 200
 ```
