@@ -23,7 +23,7 @@
 ## Table of endpoints
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | /api/notebook | Retrieves all notebook entries. |
+| GET | /api/notebook | Retrieves notebook entries with filtering, searching, sorting and pagination. |
 | GET | /api/notebook/:id | Retrieves a specific notebook entry by ID. |
 | POST | /api/notebook | Creates a new notebook entry. |
 | PUT | /api/notebook/:id | Updates an existing notebook entry.|
@@ -33,6 +33,22 @@
 | POST | /api/clues | Creates a new clue. |
 | PUT | /api/clues/:id | Updates an existing clue. |
 | DELETE | /api/clues/:id | Deletes a clue by its ID. |
+
+---
+## Notebook Query Parameters
+
+The GET /api/notebook endpoint supports searching, filtering, sorting and pagination.
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| search | Searches notebook titles and content (maximum 100 characters). | Empty |
+| location | Filters entries by gallery location. Use all to display all locations. | all |
+| sortBy | Sorts entries by createdAt, updatedAt or title. | createdAt |
+| order | Sorts entries in ascending (asc) or descending (desc) order. | desc |
+| page | Specifies the page number. | 1 |
+| limit | Specifies the number of entries per page (maximum 50). | 10 |
+
+An invalid sortBy value returns a 400 Bad Request response.
 
 ---
 ## Testing
@@ -83,6 +99,7 @@ curl -i -X POST http://localhost:4000/api/notebook \
 #7. Get one clue by ID (GET /api/clues/:id)
    curl -X GET http://localhost:4000/api/clues/1
    Expected status response: 200
+```
 
 ```bash
 #8. Get a clue that does NOT exist (404)
@@ -174,8 +191,47 @@ curl -i -X DELETE http://localhost:4000/api/notebook/does-not-exist
 Expected status response: 404
 ```
 
+## Notebook Query Parameter Testing
+
 ```bash
-#18. Register a new user (POST /api/auth/register)  
+#18. Search notebook entries
+curl -i "http://localhost:4000/api/notebook?search=fingerprint"
+# Expected status response: 200
+```
+
+```bash
+#19. Filter notebook entries by location
+curl -i "http://localhost:4000/api/notebook?location=Gallery%20107"
+# Expected status response: 200
+```
+
+```bash
+#20. Sort notebook entries by title
+curl -i "http://localhost:4000/api/notebook?sortBy=title&order=asc"
+# Expected status response: 200
+```
+
+```bash
+#21. Test notebook pagination
+curl -i "http://localhost:4000/api/notebook?page=2&limit=10"
+# Expected status response: 200
+```
+
+```bash
+#22. Test an invalid sortBy value
+curl -i "http://localhost:4000/api/notebook?sortBy=invalid"
+# Expected status response: 400
+```
+
+```bash
+#23. Combine filtering, sorting and pagination
+curl -i "http://localhost:4000/api/notebook?location=Gallery%20107&sortBy=title&order=asc&page=1&limit=5"
+# Expected status response: 200
+```
+
+## Auth query curl test
+```bash
+#24. Register a new user (POST /api/auth/register)  
 curl -i -X POST http://localhost:4000/api/auth/register \  
    -H "Content-Type: application/json" \  
    -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
@@ -183,7 +239,7 @@ curl -i -X POST http://localhost:4000/api/auth/register \
 ```
 
 ```bash
-#19. Duplicate registration (POST /api/auth/register)
+#25. Duplicate registration (POST /api/auth/register)
 curl -i -X POST http://localhost:4000/api/auth/register \  
    -H "Content-Type: application/json" \  
    -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
@@ -191,7 +247,7 @@ curl -i -X POST http://localhost:4000/api/auth/register \
 ```
 
 ```bash
-#20. Login successful (POST /api/auth/login)
+#26. Login successful (POST /api/auth/login)
 curl -i -c cookie.txt -X POST http://localhost:4000/api/auth/login \  
    -H "Content-Type: application/json" \  
    -d '{"email":"test@example.com","password":"password123"}'  
@@ -199,7 +255,7 @@ curl -i -c cookie.txt -X POST http://localhost:4000/api/auth/login \
 ```
 
 ```bash
-#21. Login wrong password (POST /api/auth/login)
+#27. Login wrong password (POST /api/auth/login)
 curl -i -X POST http://localhost:4000/api/auth/login \  
    -H "Content-Type: application/json" \  
    -d '{"email":"test@example.com","password":"wrongpassword"}'  
@@ -207,19 +263,19 @@ curl -i -X POST http://localhost:4000/api/auth/login \
 ```
 
 ```bash
-#22. Current user while logged in (GET /api/auth/me)
+#28. Current user while logged in (GET /api/auth/me)
 curl -i -b cookie.txt http://localhost:4000/api/auth/me  
    Expected status response: 200
 ```
 
 ```bash
-#23. Current user while logged out (GET /api/auth/me)
+#29. Current user while logged out (GET /api/auth/me)
 curl -i http://localhost:4000/api/auth/me  
    Expected status response: 401
 ```
 
 ```bash
-#24. Access a protected notebook route without login (POST /api/notebook)
+#30. Access a protected notebook route without login (POST /api/notebook)
 curl -i -X POST http://localhost:4000/api/notebook \  
    -H "Content-Type: application/json" \  
    -d '{"title":"Test","location":"Gallery 102","content":"Test entry"}'  
@@ -227,14 +283,14 @@ curl -i -X POST http://localhost:4000/api/notebook \
 ```
 
 ```bash
-#25. Logout (POST /api/auth/logout)
+#31. Logout (POST /api/auth/logout)
 curl -i -b cookie.txt -X POST \  
    http://localhost:4000/api/auth/logout  
    Expected status response: 204
 ```
 
 ```bash
-#26. Access a protected clue route without login (POST /api/clues)
+#32. Access a protected clue route without login (POST /api/clues)
 curl -i -X POST http://localhost:4000/api/clues \  
    -H "Content-Type: application/json" \  
    -d '{"title":"Test Clue","location":"Gallery 102"}'  
@@ -242,7 +298,7 @@ curl -i -X POST http://localhost:4000/api/clues \
 ```
 
 ```bash
-#27. ownership check when updating another user's notebook entry (PUT /api/notebook/:id)
+#33. ownership check when updating another user's notebook entry (PUT /api/notebook/:id)
    # User A logs in and creates a notebook entry  
 curl -i -c userA.txt -X POST http://localhost:4000/api/auth/login \  
    -H "Content-Type: application/json" \  
@@ -264,14 +320,14 @@ curl -i -b userB.txt -X PUT \
 ```
 
 ```bash
-#28. ownership check when deleting another user's notebook entry (DELETE /api/notebook/:id)
+#34. ownership check when deleting another user's notebook entry (DELETE /api/notebook/:id)
 curl -i -b userB.txt -X DELETE \  
    http://localhost:4000/api/notebook/NOTEBOOK_ID  
    Expected status response: 403
 ```
 
 ```bash
-#29. Login rate limiting (POST /api/auth/login)
+#35. Login rate limiting (POST /api/auth/login)
 for i in 1 2 3 4 5 6  
 do  
 curl -s -o /dev/null -w "%{http_code}\n" \  
@@ -283,7 +339,6 @@ curl -s -o /dev/null -w "%{http_code}\n" \
 ```
 
 ```bash
-#30. Verify Helmet verification security headers (HEAD /api/notebook)
+#36. Verify Helmet verification security headers (HEAD /api/notebook)
 curl -I http://localhost:4000/api/notebook  
    Expected response headers include: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
-```
