@@ -173,3 +173,117 @@ curl -i -X DELETE http://localhost:4000/api/notebook/does-not-exist
 
 Expected status response: 404
 ```
+
+```bash
+#18. Register a new user (POST /api/auth/register)  
+curl -i -X POST http://localhost:4000/api/auth/register \  
+   -H "Content-Type: application/json" \  
+   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
+   Expected status response: 201
+```
+
+```bash
+#19. Duplicate registration (POST /api/auth/register)
+curl -i -X POST http://localhost:4000/api/auth/register \  
+   -H "Content-Type: application/json" \  
+   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
+   Expected status response: 400
+```
+
+```bash
+#20. Login successful (POST /api/auth/login)
+curl -i -c cookie.txt -X POST http://localhost:4000/api/auth/login \  
+   -H "Content-Type: application/json" \  
+   -d '{"email":"test@example.com","password":"password123"}'  
+   Expected status response: 200
+```
+
+```bash
+#21. Login wrong password (POST /api/auth/login)
+curl -i -X POST http://localhost:4000/api/auth/login \  
+   -H "Content-Type: application/json" \  
+   -d '{"email":"test@example.com","password":"wrongpassword"}'  
+   Expected status response: 401
+```
+
+```bash
+#22. Current user while logged in (GET /api/auth/me)
+curl -i -b cookie.txt http://localhost:4000/api/auth/me  
+   Expected status response: 200
+```
+
+```bash
+#23. Current user while logged out (GET /api/auth/me)
+curl -i http://localhost:4000/api/auth/me  
+   Expected status response: 401
+```
+
+```bash
+#24. Access a protected notebook route without login (POST /api/notebook)
+curl -i -X POST http://localhost:4000/api/notebook \  
+   -H "Content-Type: application/json" \  
+   -d '{"title":"Test","location":"Gallery 102","content":"Test entry"}'  
+   Expected status response: 401
+```
+
+```bash
+#25. Logout (POST /api/auth/logout)
+curl -i -b cookie.txt -X POST \  
+   http://localhost:4000/api/auth/logout  
+   Expected status response: 204
+```
+
+```bash
+#26. Access a protected clue route without login (POST /api/clues)
+curl -i -X POST http://localhost:4000/api/clues \  
+   -H "Content-Type: application/json" \  
+   -d '{"title":"Test Clue","location":"Gallery 102"}'  
+   Expected status response: 401
+```
+
+```bash
+#27. ownership check when updating another user's notebook entry (PUT /api/notebook/:id)
+   # User A logs in and creates a notebook entry  
+curl -i -c userA.txt -X POST http://localhost:4000/api/auth/login \  
+   -H "Content-Type: application/json" \  
+   -d '{"email":"userA@example.com","password":"password123"}'  
+curl -i -b userA.txt -X POST http://localhost:4000/api/notebook \  
+   -H "Content-Type: application/json" \  
+   -d '{"title":"Owned Entry","location":"Gallery 102","content":"Ownership test"}'  
+
+   # User B logs in and attempts to modify User A's entry  
+curl -i -c userB.txt -X POST http://localhost:4000/api/auth/login \  
+   -H "Content-Type: application/json" \  
+   -d '{"email":"userB@example.com","password":"password123"}'  
+curl -i -b userB.txt -X PUT \  
+   http://localhost:4000/api/notebook/NOTEBOOK_ID \  
+   -H "Content-Type: application/json" \  
+   -d '{"title":"Hacked"}'  
+
+   Expected status response: 403
+```
+
+```bash
+#28. ownership check when deleting another user's notebook entry (DELETE /api/notebook/:id)
+curl -i -b userB.txt -X DELETE \  
+   http://localhost:4000/api/notebook/NOTEBOOK_ID  
+   Expected status response: 403
+```
+
+```bash
+#29. Login rate limiting (POST /api/auth/login)
+for i in 1 2 3 4 5 6  
+do  
+curl -s -o /dev/null -w "%{http_code}\n" \  
+   -X POST http://localhost:4000/api/auth/login \  
+   -H "Content-Type: application/json" \  
+   -d '{"email":"test@example.com","password":"wrong"}'  
+   done  
+   Expected status response: 401, 401, 401, 401, 401, 429
+```
+
+```bash
+#30. Verify Helmet verification security headers (HEAD /api/notebook)
+curl -I http://localhost:4000/api/notebook  
+   Expected response headers include: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
+```
