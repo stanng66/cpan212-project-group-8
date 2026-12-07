@@ -3,7 +3,7 @@ import User from "../models/User.js";
 
 export async function register(req, res) {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password } = req.body ?? {};
 
         if (typeof username !== "string" || !username.trim() || typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
             return res.status(400).json({error: { message: "Username, email and password are required" }});
@@ -77,8 +77,12 @@ export async function register(req, res) {
     } catch (error) {
         // Handle duplicate email race conditions.
         if (error.code === 11000) {
+            const message = error.keyPattern?.username
+                ? "Username already exists"
+                : "Email already exists";
+
             return res.status(400).json({
-                error: { message: "Email already exists" }
+                error: { message }
             });
         }
 
@@ -91,12 +95,16 @@ export async function register(req, res) {
 
 export async function login(req, res) {
     try {
-        const { email, password } = req.body;
-       
+        const { email, password } = req.body ?? {};
+
         // A wrong email and a wrong password get the same 401 message.
         const invalidResponse = () => res.status(401).json({error: {message: "Invalid email or password"}});
 
         if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+            return invalidResponse();
+        }
+
+        if (Buffer.byteLength(password, "utf8") > 72) {
             return invalidResponse();
         }
 

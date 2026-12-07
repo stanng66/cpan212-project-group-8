@@ -135,7 +135,7 @@ export async function createClue(req, res) {
             id: newId,
             character: character._id,
             createdBy: req.user._id
-        }); 
+        });
 
         res.status(201).json(clue);
     } catch (error) {
@@ -173,16 +173,30 @@ export async function updateClue(req, res) {
 
         if (!checkOwnership(existingClue, req.user)) {
             return res.status(403).json({
-                error: {message:"Only the owner can modify this clue"}
+                error: { message: "Only the owner can modify this clue" }
             });
         }
 
-        const updates = { ...req.body };
+        const allowedFields = [
+            "title",
+            "forensicAction",
+            "stickyNote",
+            "clueExpanded",
+            "footnote",
+            "locationName",
+            "targetAICGalleryId",
+            "linkedArtworkId",
+            "linkedSuspectId",
+            "targetAICAPIMetadataField"
+        ];
 
-        delete updates.id;
-        delete updates._id;
-        delete updates.character;
-        delete updates.createdBy;
+        const updates = {};
+
+        for (const field of allowedFields) {
+            if (req.body[field] !== undefined) {
+                updates[field] = req.body[field];
+            }
+        }
 
         if (updates.linkedSuspectId !== undefined) {
             const character = await Character.findOne({
@@ -206,7 +220,7 @@ export async function updateClue(req, res) {
 
         const clue = await Clue.findOneAndUpdate(
             { id: Number(id) },
-            updates,
+            { $set: updates },
             {
                 returnDocument: "after",
                 runValidators: true
@@ -252,7 +266,7 @@ export async function deleteClue(req, res) {
 
         if (!checkOwnership(clue, req.user)) {
             return res.status(403).json({
-                error: {message: "Only the owner can delete this clue"}
+                error: { message: "Only the owner can delete this clue" }
             });
         }
 
@@ -323,5 +337,3 @@ export async function getClueArtworkImage(req, res) {
         });
     }
 }
-
-
