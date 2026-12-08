@@ -43,7 +43,7 @@ export default function HomePage() {
               <Link href="/register">
                 <button
                   type="button"
-                  className="home-auth-button home-register-button"
+                  className="home-register-button"
                 >
                   Register
                 </button>

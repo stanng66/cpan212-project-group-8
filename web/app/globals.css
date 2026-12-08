@@ -259,7 +259,6 @@ a {
     width: 100%;
     min-height: 100vh;
     box-sizing: border-box;
-    padding: var(--space-lg);
     background-color: var(--clr-bg-page);
     display: flex;
     justify-content: center;
@@ -267,11 +266,10 @@ a {
     align-items: center;
     background-color: #1c130d;
     background-image:
-    
-        linear-gradient(
+        radial-gradient(
             circle at center,
-            rgba(223, 186, 152, 0.294) 0%,
-            rgba(15, 10, 7, 0.85) 85%
+            rgba(223, 186, 152, 0.22) 0%,
+            rgba(15, 10, 7, 0.9) 85%
         ),
         repeating-linear-gradient(
             90deg,
@@ -290,8 +288,9 @@ a {
     gap: var(--space-md);
     padding: 20px 32px 14px;
     border-bottom: 1px dashed rgba(62, 43, 28, 0.35);
-    font-family: 'Courier Prime', monospace;
-    font-size: var(--fs-sm);
+    font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+
+    font-size: var(--fs-xsm);
     font-weight: 700;
     color: #3e2b1c;
 
@@ -339,7 +338,7 @@ a {
 }
 
 
-/* 
+
 .home-content::after {
     content: "CONFIDENTIAL";
     position: absolute;
@@ -349,12 +348,12 @@ a {
     font-size: 1.4rem;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: rgba(139, 30, 30, 0.14);
-    border: 3px solid rgba(173, 17, 17, 0.14);
+    color: rgba(139, 30, 30, 0.332);
+    border: 3px solid rgba(173, 17, 17, 0.348);
     padding: 4px 12px;
     transform: rotate(-8deg);
     pointer-events: none;
-} */
+}
 .home-title {
     max-width: 420px;
     margin: 0 auto 28px;
@@ -371,7 +370,7 @@ a {
     font-size: clamp(2.2rem, 4.2vw, 3.2rem);
     font-weight: 900;
     line-height: 1.05;
-
+    margin-top:50px;
     text-align: center;
     transform: rotate(-6deg);
 }
@@ -387,7 +386,8 @@ a {
     font-size: var(--fs-sm);
     line-height: 0.8;
     text-align:center;
-    font-family: 'Courier Prime', monospace;
+    font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+
 
 
     display:flex;
@@ -416,6 +416,7 @@ a {
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-md);
+    margin-bottom:50px;
     
 }
 
@@ -450,15 +451,25 @@ a {
 .home-register-button {
     background-color: transparent;
     color: var(--clr-primary);
+
+    border: 1px solid var(--clr-primary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-normal);
+    cursor: pointer;
+    transition: var(--transition);
 }
 
 .home-register-button:hover {
+    background-color:var(--clr-primary);
     color: var(--clr-text-white);
 }
 
 .home-auth-button:hover {
-    background-color: var(--clr-secondary);
-    background-color: var(--clr-secondary);
+    background-color: transparent;
+    color:var(--clr-dark-bg);
 }
 
 .home-auth-button:focus-visible {
@@ -471,6 +482,7 @@ a {
     height: 40px;
     background-color: var(--clr-border);
     flex-shrink: 0;
+    
 }
 
 .home-footer {
@@ -509,6 +521,7 @@ a {
     width: 100%;
     min-height: 100vh;
     display: flex;
+    flex-direction:column;
     justify-content: center;
     align-items: center;
     background-color: #1c130d;
@@ -525,12 +538,27 @@ a {
             transparent 10px
         );
 }
+.auth-back-link {
+    width: 100%;
+    max-width: 750px; 
+    text-align: left;
+    margin-bottom: 12px;
 
+    color: rgba(209, 193, 164, 0.75);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    transition: color 0.2s ease;
+}
+
+.auth-back-link a:hover {
+    color: #e6d6b8;
+}
 .auth-card {
     
     position: relative;
     width: 100%;
-    max-width: 680px;
+    max-width: 780px;
     margin-top: 28px;
     padding: 55px 55px 65px;
     display: flex;
@@ -585,7 +613,7 @@ a {
     text-align: left;
     margin: 0 0 32px;
 
-    padding-bottom: 14px;
+    padding-bottom: 1px;
     width: 100%;
     font-family: 'Courier Prime', monospace;
 
@@ -705,6 +733,7 @@ a {
 .login-password-label,
 .login-form label[for="loginEmail"] {
     font-size: var(--fs-sm);
+    
 }
 
 .login-username-input,
