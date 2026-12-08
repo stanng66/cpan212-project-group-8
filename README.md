@@ -94,6 +94,7 @@ cpan212-project-group-8
 | PORT | 3000 | Port the next.js runs on |
 | PORT | 4000 | Port the API runs on |
 | MONGODB_URI | MongoDB Atlas connection string | String used by Mongoose to connect to the MongoDB Atlas database |
+| SESSION_SECRET |  | Secret used to sign and verify session cookies |
 
 ---
 ## AI Use
