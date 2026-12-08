@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import Link from "next/link";
 export default function LoginForm() {
     const router = useRouter();
     const [error, setError] = useState("");
@@ -53,6 +53,10 @@ export default function LoginForm() {
 
     return (
         <section className="auth-page">
+
+            <Link href="/" className="auth-back-link">
+                ← Return Home
+            </Link>
             <div className="auth-card">
 
                 <h1 className="login-title">

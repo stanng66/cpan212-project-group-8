@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function RegisterForm() {
     const router = useRouter();
@@ -58,6 +59,9 @@ export default function RegisterForm() {
 
     return (
         <section className="auth-page">
+            <Link href="/" className="auth-back-link">
+                ← Return Home
+            </Link>
             <div className="auth-card">
                 <h1 className="register-title">
                     Welcome, Create your Detective Account
