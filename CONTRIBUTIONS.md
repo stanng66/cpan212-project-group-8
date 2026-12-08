@@ -137,5 +137,8 @@ Merged pull request #54
 - Item 9: Reviewed and updated the .env.example files to ensure that no real passwords, connection strings, API keys or session secrets are visible and every variable only hold placeholder values.
 - Item 10: Wrote some auth curl test for the api/README.MD, wrote new enviroment variable to root README.MD, and wrote my M5 contributions to CONTRIBUTION.MD.
 
+Pull Request #61, #63, #65  
+Merged pull request #62
+
 ---
 ## M6
