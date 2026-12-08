@@ -125,7 +125,17 @@ Merged pull request #54
 - 
 
 ### Eton Miller ( @codenoob1738 )
-- 
+- Item 1: Reviewed and improved password validation and authentication error handling.
+- Item 2: Reviewed and tested the registration, login, logout, and current user API endpoints.
+- Item 4: Helped integrate authentication middleware into existing API routes and tested protected endpoints to verify correct status codes.
+- Item 5: Improved clue ownership security by restricting updates to allowed fields and tested authorized and unauthorized update and delete requests.
+- Item 6: Connected the login and registration forms to the authentication API, implemented protected page redirects, and updated the header to display authenticated user information and logout functionality.
+- Item 6: Implemented and styled error, loading, and success states for authentication forms.
+- Item 10: Updated the API README with authentication endpoints, environment variables, authentication requirements, and additional curl tests. Updated existing CRUD curl commands to support session based authentication.
+- Item 10: Updated CONTRIBUTIONS.md to document my M5 contributions. 
+
+Pull Request #62, #64, #66, #68  
+Merged pull request #61, #63, #65, #67
 
 ### Stanley Nguyen ( @stanng66 )
 - Item 1: Create the User model with unique email addresses, password hashing using bcrypt, password validation rules.

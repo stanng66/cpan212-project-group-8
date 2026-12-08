@@ -15,7 +15,6 @@
 | Variables | Default | What it Controls |
 |-----------|---------|------------------|
 | PORT | 4000 | Port the API runs on |
-| PORT | 4000 | Port the API runs on |
 | MONGODB_URI | Required | MongoDB database connection string |
 | SESSION_SECRET | Required | Secret used to sign session cookies |
 | baseURL | https://api.artic.edu/api/v1 | URL for the Art Institute of Chicago API endpoints |
@@ -70,8 +69,30 @@ An invalid sortBy value returns a 400 Bad Request response.
 
 ---
 ## Testing
-Use curl commands listed below to test each endpoint.  
-On Windows, run these in Git Bash.  
+Use curl commands listed below to test each endpoint.
+On Windows, run these in Git Bash.
+
+Before testing protected endpoints, register and log in using
+tests #24 and #26 to obtain a session cookie.
+
+Use -b cookie.txt for authenticated requests.
+Use IDs belonging to the authenticated user when testing updates
+and deletions.
+
+Use a test database when creating, updating or deleting records.
+
+---
+## Testing Order
+
+- Run tests #24 and #26 first to register and authenticate a user.
+- Run notebook tests in the order #14, #2, #15 and #13.
+- Run clue tests in the order #9, #11 and #12.
+- Replace NOTEBOOK_ID and CLUE_ID with the IDs returned by the API.
+- Complete authenticated CRUD tests before logging out in test #31.
+- Register two separate users before running ownership tests.
+- Run rate limiting tests with a fresh rate limit window.
+- Use a test database to avoid modifying shared project data.
+- Do not commit session cookie files to GitHub.
 
 ```bash
 #1. List all notebooks (GET /api/notebook)  
@@ -81,29 +102,29 @@ On Windows, run these in Git Bash.
 
 ```bash
 #2. Get one notebook by ID (GET /api/notebook/:id)  
-   curl -X GET http://localhost:4000/api/notebook/paste-uuid-here
+   curl -i -b cookie.txt -X GET http://localhost:4000/api/notebook/NOTEBOOK_ID
    Expected status response: 200
 ```
 
 ```bash
 #3. Get a notebook that does NOT exist (404)  
-   curl -X GET http://localhost:4000/api/notebook/does-not-exist  
+   curl -i -b cookie.txt -X GET http://localhost:4000/api/notebook/does-not-exist
    Expected status response: 404
 ```
 
 ```bash
 #4. Fails validation (Missing fields)  
-   curl -X POST http://localhost:4000/api/notebook \  
-   -H "Content-Type: application/json" \  
-   -d '{}'  
+   curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
+  -H "Content-Type: application/json" \
+  -d '{}' 
    Expected status response: 400
 ```
 
 ```bash
 #5. Fails validation (White space)  
-curl -i -X POST http://localhost:4000/api/notebook \
+curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
   -H "Content-Type: application/json" \
-  -d '{"title":" ","content":" "}'
+  -d '{"title":" ","location":"Gallery 107","content":" "}'
    Expected status response: 400
 ```
 
@@ -125,86 +146,102 @@ curl -i -X POST http://localhost:4000/api/notebook \
    Expected status response: 404
 ```
 ```bash
-#9. curl -X POST http://localhost:4000/api/clues /
-   -H "Content-Type: application/json" \
--d '{
-  "title": "Paint Sample Evidence",
-  "forensicAction": "Examine paint",
-  "description": "A paint sample is found near the crime scene.",
-  "footnote": "Check the painting for unusual details.",
-  "locationName": "Gallery 107",
-  "targetAICGalleryId": 2147480090,
-  "linkedArtworkId": 21533,
-  "linkedSuspectId": 1,
-  "targetAICAPIMetadataField": "title"
-}'
+#9. Create a clue (POST /api/clues)
+curl -i -b cookie.txt -X POST http://localhost:4000/api/clues \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Paint Sample Evidence",
+    "forensicAction": "Analyze Traces and Residue",
+    "stickyNote": "A paint sample was discovered.",
+    "clueExpanded": "A paint sample is found near the crime scene.",
+    "footnote": "Check the painting for unusual details.",
+    "locationName": "Gallery 107",
+    "targetAICGalleryId": 2147480090,
+    "linkedArtworkId": 21533,
+    "linkedSuspectId": 1,
+    "targetAICAPIMetadataField": "title"
+  }'
+
   Expected status response: 201
 ```
 ```bash
 #10. Fails verification (Missing fields)
-    curl -X POST http://localhost:4000/api/clues \
--H "Content-Type: application/json" \
--d '{}'
+    curl -i -b cookie.txt -X POST http://localhost:4000/api/clues \
+  -H "Content-Type: application/json" \
+  -d '{}'
     Expected status response: 400
 ```
 
 ```bash
 #11. Update a clue (PUT /api/clues/:id)
-     curl -X PUT http://localhost:4000/api/clues/1 \
--H "Content-Type: application/json" \
--d '{
-  "title": "Updated Clue Title",
-  "forensicAction": "Examine paint",
-  "description": "The paint sample may connect a suspect to the crime scene.",
-  "footnote": "Compare the sample with the painting.",
-  "locationName": "Gallery 107",
-  "targetAICGalleryId": 2147480090,
-  "linkedArtworkId": 21533,
-  "linkedSuspectId": 1,
-  "targetAICAPIMetadataField": "title"
-}'
+     curl -i -b cookie.txt -X PUT http://localhost:4000/api/clues/CLUE_ID \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated Clue Title",
+    "forensicAction": "Analyze Traces and Residue",
+    "stickyNote": "The paint sample has been examined.",
+    "clueExpanded": "The paint sample may connect a suspect to the crime scene.",
+    "footnote": "Compare the sample with the painting.",
+    "locationName": "Gallery 107",
+    "targetAICGalleryId": 2147480090,
+    "linkedArtworkId": 21533,
+    "linkedSuspectId": 1,
+    "targetAICAPIMetadataField": "title"
+  }'
    Expected status response: 200
 ```
 
 ```bash
 #12. Delete a clue (DELETE /api/clues/:id)
-    curl -X DELETE http://localhost:4000/api/clues/13
+    curl -i -b cookie.txt -X DELETE http://localhost:4000/api/clues/CLUE_ID
     Expected status response: 200
 ```
 
 ```bash
 #13. Delete a notebook entry (DELETE /api/notebook/:id)
-    curl -X DELETE http://localhost:4000/api/notebook/paste-UUID-here
+    curl -i -b cookie.txt -X DELETE http://localhost:4000/api/notebook/NOTEBOOK_ID
     Expected status response: 204
 ```
 
 ```bash
 #14. Create a notebook entry (POST /api/notebook)
-curl -i -X POST http://localhost:4000/api/notebook \
+curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
   -H "Content-Type: application/json" \
-  -d '{"title":"Test Entry","content":"Testing notebook creation."}'
+  -d '{
+    "title":"Test Entry",
+    "location":"Gallery 107",
+    "content":"Testing notebook creation."
+  }'
   Expected status response: 201
 ```
 
 ```bash
 #15. Update a notebook entry (PUT /api/notebook/:id)
-curl -i -X PUT http://localhost:4000/api/notebook/PASTE-ACTUAL-UUID-HERE \
+curl -i -b cookie.txt -X PUT http://localhost:4000/api/notebook/NOTEBOOK_ID \
   -H "Content-Type: application/json" \
-  -d '{"title":"Updated Entry","content":"Testing notebook updates."}'
+  -d '{
+    "title":"Updated Entry",
+    "location":"Gallery 107",
+    "content":"Testing notebook updates."
+  }'
   Expected status response: 200
 ```
 
 ```bash
 #16. Update a notebook entry that does NOT exist (PUT /api/notebook/:id)
-curl -i -X PUT http://localhost:4000/api/notebook/does-not-exist \
+curl -i -b cookie.txt -X PUT http://localhost:4000/api/notebook/does-not-exist \
   -H "Content-Type: application/json" \
-  -d '{"title":"Updated Entry","content":"Updated content."}'
+  -d '{
+    "title":"Updated Entry",
+    "location":"Gallery 107",
+    "content":"Updated content."
+  }'
   Expected status response: 404
 ```
 
 ```bash
 #17. Delete a notebook entry that does NOT exist (DELETE /api/notebook/:id)
-curl -i -X DELETE http://localhost:4000/api/notebook/does-not-exist
+curl -i -b cookie.txt -X DELETE http://localhost:4000/api/notebook/does-not-exist
 
 Expected status response: 404
 ```
