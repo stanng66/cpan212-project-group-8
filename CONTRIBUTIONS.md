@@ -128,7 +128,7 @@ Merged pull request #54
 - Item 6: implemented and styled signed-in and signed-out navigation header states
 - Item 10: updated contributions documentation
 
-Pull Request #69
+Pull Request #60, #69
 Merged pull request #64, #66
 
 ### Eton Miller ( @codenoob1738 )
