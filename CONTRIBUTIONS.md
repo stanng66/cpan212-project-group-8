@@ -121,7 +121,21 @@ Merged pull request #54
 
 --- 
 ## M5
+### Melissa Paredes ( @mparedes023 )
+- 
 
+### Eton Miller ( @codenoob1738 )
+- 
+
+### Stanley Nguyen ( @stanng66 )
+- Item 1: Create the User model with unique email addresses, password hashing using bcrypt, password validation rules.
+- Item 2: Implemented the authentication API endpoints for register, login, logout and current-user.
+- Item 3: Configure express-session with connect-mongo, secure cookie settings, session regeneration, and SESSION_SECRET validation.
+- Item 4: Create authentication middleware and protected create, update, and delete API routes
+- Item 5: Implemented ownership and authorization checks using createdBy fields and 403 responses for unauthorized updates and deletions.
+- Item 7 and 8: Configured Helmet security and login/register rate limiting using express-rate-limit.
+- Item 9: Reviewed and updated the .env.example files to ensure that no real passwords, connection strings, API keys or session secrets are visible and every variable only hold placeholder values.
+- Item 10: Wrote some auth curl test for the api/README.MD, wrote new enviroment variable to root README.MD, and wrote my M5 contributions to CONTRIBUTION.MD.
 
 ---
 ## M6
