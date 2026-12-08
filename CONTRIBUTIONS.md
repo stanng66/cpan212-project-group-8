@@ -122,7 +122,14 @@ Merged pull request #54
 --- 
 ## M5
 ### Melissa Paredes ( @mparedes023 )
-- 
+- Item 5 +item 6: styled the appearance of protected pages (notebook, dashboard) and restricted actions
+- Item 6: built and styled the login page layout to match the current museum mystery theme and added a redirect button to go to home if user does not have an account
+- Item 6: redesigned the registration page layout to match the current museum mystery theme and added a redirect button to go to home if user already made an account using their email
+- Item 6: implemented and styled signed-in and signed-out navigation header states
+- Item 10: updated contributions documentation
+
+Pull Request #69
+Merged pull request #64, #66
 
 ### Eton Miller ( @codenoob1738 )
 - Item 1: Reviewed and improved password validation and authentication error handling.
