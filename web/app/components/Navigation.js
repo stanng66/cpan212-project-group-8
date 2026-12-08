@@ -12,7 +12,7 @@ export default function Navigation({ isLoggedIn }) {
           <Link href="/notebook">Notebook</Link>
           <Link href="/gallery">Gallery Map</Link>   
           <Link href="/accusation">Accusation</Link>
-          <Link href="/">Exit</Link>
+          
         </>
       )}
 

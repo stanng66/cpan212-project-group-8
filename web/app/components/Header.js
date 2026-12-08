@@ -74,22 +74,17 @@ export default function Header() {
 
       <div className="header-info">
         <div className="header-case">
-          <p>Case: Title</p>
+          <p>Case: The Murder of Bastien Moreau</p>
         </div>
 
         <div className="header-status">
           <p>Case Status: {caseStatus}</p>
         </div>
 
-        <div className="header-detective">
-          <p>{user? `Welcome, ${user.username}!`: detectiveName}</p>
-        </div>
-      </div>
-
-      <div className="header-auth">
+    <div className="header-auth">
         {authLoading ? (<p>Checking login status...</p>) : user ? (
         <>
-        <p>Signed in as {user.username}</p>
+        <p>Detective {user.username}</p>
           <button 
           type="button" 
           onClick={handleLogout} 
@@ -113,6 +108,9 @@ export default function Header() {
         )}
 
       </div>
+      </div>
+
+
     </header>
   );
 }
