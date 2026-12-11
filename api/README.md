@@ -96,28 +96,32 @@ Use a test database when creating, updating or deleting records.
 
 ```bash
 #1. List all notebooks (GET /api/notebook)  
-   curl -X GET http://localhost:4000/api/notebook  
-   Expected status response: 200
+   curl -X GET http://localhost:4000/api/notebook
+
+# Expected status response: 200
 ```
 
 ```bash
 #2. Get one notebook by ID (GET /api/notebook/:id)  
    curl -i -b cookie.txt -X GET http://localhost:4000/api/notebook/NOTEBOOK_ID
-   Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
 #3. Get a notebook that does NOT exist (404)  
    curl -i -b cookie.txt -X GET http://localhost:4000/api/notebook/does-not-exist
-   Expected status response: 404
+
+# Expected status response: 404
 ```
 
 ```bash
 #4. Fails validation (Missing fields)  
    curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
   -H "Content-Type: application/json" \
-  -d '{}' 
-   Expected status response: 400
+  -d '{}'
+
+# Expected status response: 400
 ```
 
 ```bash
@@ -125,25 +129,29 @@ Use a test database when creating, updating or deleting records.
 curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
   -H "Content-Type: application/json" \
   -d '{"title":" ","location":"Gallery 107","content":" "}'
-   Expected status response: 400
+
+# Expected status response: 400
 ```
 
 ```bash
 #6. #List all clues (GET /api/clues)
    curl -X GET http://localhost:4000/api/clues
-   Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
 #7. Get one clue by ID (GET /api/clues/:id)
    curl -X GET http://localhost:4000/api/clues/1
-   Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
 #8. Get a clue that does NOT exist (404)
    curl -X GET http://localhost:4000/api/clues/9999
-   Expected status response: 404
+
+# Expected status response: 404
 ```
 ```bash
 #9. Create a clue (POST /api/clues)
@@ -162,14 +170,15 @@ curl -i -b cookie.txt -X POST http://localhost:4000/api/clues \
     "targetAICAPIMetadataField": "title"
   }'
 
-  Expected status response: 201
+# Expected status response: 201
 ```
 ```bash
 #10. Fails verification (Missing fields)
     curl -i -b cookie.txt -X POST http://localhost:4000/api/clues \
   -H "Content-Type: application/json" \
   -d '{}'
-    Expected status response: 400
+
+# Expected status response: 400
 ```
 
 ```bash
@@ -188,19 +197,22 @@ curl -i -b cookie.txt -X POST http://localhost:4000/api/clues \
     "linkedSuspectId": 1,
     "targetAICAPIMetadataField": "title"
   }'
-   Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
 #12. Delete a clue (DELETE /api/clues/:id)
     curl -i -b cookie.txt -X DELETE http://localhost:4000/api/clues/CLUE_ID
-    Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
 #13. Delete a notebook entry (DELETE /api/notebook/:id)
     curl -i -b cookie.txt -X DELETE http://localhost:4000/api/notebook/NOTEBOOK_ID
-    Expected status response: 204
+
+# Expected status response: 204
 ```
 
 ```bash
@@ -212,7 +224,8 @@ curl -i -b cookie.txt -X POST http://localhost:4000/api/notebook \
     "location":"Gallery 107",
     "content":"Testing notebook creation."
   }'
-  Expected status response: 201
+
+# Expected status response: 201
 ```
 
 ```bash
@@ -224,7 +237,8 @@ curl -i -b cookie.txt -X PUT http://localhost:4000/api/notebook/NOTEBOOK_ID \
     "location":"Gallery 107",
     "content":"Testing notebook updates."
   }'
-  Expected status response: 200
+
+# Expected status response: 200
 ```
 
 ```bash
@@ -236,14 +250,15 @@ curl -i -b cookie.txt -X PUT http://localhost:4000/api/notebook/does-not-exist \
     "location":"Gallery 107",
     "content":"Updated content."
   }'
-  Expected status response: 404
+
+# Expected status response: 404
 ```
 
 ```bash
 #17. Delete a notebook entry that does NOT exist (DELETE /api/notebook/:id)
 curl -i -b cookie.txt -X DELETE http://localhost:4000/api/notebook/does-not-exist
 
-Expected status response: 404
+# Expected status response: 404
 ```
 
 ## Notebook Query Parameter Testing
@@ -287,116 +302,136 @@ curl -i "http://localhost:4000/api/notebook?location=Gallery%20107&sortBy=title&
 ## Auth query curl test
 ```bash
 #24. Register a new user (POST /api/auth/register)  
-curl -i -X POST http://localhost:4000/api/auth/register \  
-   -H "Content-Type: application/json" \  
-   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
-   Expected status response: 201
+curl -i -X POST http://localhost:4000/api/auth/register \
+   -H "Content-Type: application/json" \
+   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'
+
+# Expected status response: 201
 ```
 
 ```bash
 #25. Duplicate registration (POST /api/auth/register)
-curl -i -X POST http://localhost:4000/api/auth/register \  
-   -H "Content-Type: application/json" \  
-   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'  
-   Expected status response: 400
+curl -i -X POST http://localhost:4000/api/auth/register \
+   -H "Content-Type: application/json" \
+   -d '{"username":"testuser","email":"test@example.com","password":"password123"}'
+
+# Expected status response: 400
 ```
 
 ```bash
 #26. Login successful (POST /api/auth/login)
-curl -i -c cookie.txt -X POST http://localhost:4000/api/auth/login \  
-   -H "Content-Type: application/json" \  
-   -d '{"email":"test@example.com","password":"password123"}'  
-   Expected status response: 200
+curl -i -c cookie.txt -X POST http://localhost:4000/api/auth/login \
+   -H "Content-Type: application/json" \
+   -d '{"email":"test@example.com","password":"password123"}'
+
+# Expected status response: 200
 ```
 
 ```bash
 #27. Login wrong password (POST /api/auth/login)
-curl -i -X POST http://localhost:4000/api/auth/login \  
-   -H "Content-Type: application/json" \  
-   -d '{"email":"test@example.com","password":"wrongpassword"}'  
-   Expected status response: 401
+curl -i -X POST http://localhost:4000/api/auth/login \
+   -H "Content-Type: application/json" \
+   -d '{"email":"test@example.com","password":"wrongpassword"}'
+
+# Expected status response: 401
 ```
 
 ```bash
 #28. Current user while logged in (GET /api/auth/me)
-curl -i -b cookie.txt http://localhost:4000/api/auth/me  
-   Expected status response: 200
+curl -i -b cookie.txt http://localhost:4000/api/auth/me
+
+# Expected status response: 200
 ```
 
 ```bash
 #29. Current user while logged out (GET /api/auth/me)
-curl -i http://localhost:4000/api/auth/me  
-   Expected status response: 401
+curl -i http://localhost:4000/api/auth/me
+
+# Expected status response: 401
 ```
 
 ```bash
 #30. Access a protected notebook route without login (POST /api/notebook)
-curl -i -X POST http://localhost:4000/api/notebook \  
-   -H "Content-Type: application/json" \  
-   -d '{"title":"Test","location":"Gallery 102","content":"Test entry"}'  
-   Expected status response: 401
+curl -i -X POST http://localhost:4000/api/notebook \
+   -H "Content-Type: application/json" \
+   -d '{"title":"Test","location":"Gallery 102","content":"Test entry"}'
+
+# Expected status response: 401
 ```
 
 ```bash
 #31. Logout (POST /api/auth/logout)
-curl -i -b cookie.txt -X POST \  
-   http://localhost:4000/api/auth/logout  
-   Expected status response: 204
+curl -i -b cookie.txt -X POST \
+   http://localhost:4000/api/auth/logout
+
+# Expected status response: 204
 ```
 
 ```bash
 #32. Access a protected clue route without login (POST /api/clues)
-curl -i -X POST http://localhost:4000/api/clues \  
-   -H "Content-Type: application/json" \  
-   -d '{"title":"Test Clue","location":"Gallery 102"}'  
-   Expected status response: 401
+curl -i -X POST http://localhost:4000/api/clues \
+   -H "Content-Type: application/json" \
+   -d '{"title":"Test Clue","location":"Gallery 102"}'
+
+# Expected status response: 401
 ```
 
 ```bash
 #33. ownership check when updating another user's notebook entry (PUT /api/notebook/:id)
+   # Register User A
+curl -i -X POST http://localhost:4000/api/auth/register \
+   -H "Content-Type: application/json" \
+   -d '{"username":"userA","email":"userA@example.com","password":"password123"}'
+# Register User B
+curl -i -X POST http://localhost:4000/api/auth/register \
+   -H "Content-Type: application/json" \
+   -d '{"username":"userB","email":"userB@example.com","password":"password123"}'
    # User A logs in and creates a notebook entry  
-curl -i -c userA.txt -X POST http://localhost:4000/api/auth/login \  
-   -H "Content-Type: application/json" \  
-   -d '{"email":"userA@example.com","password":"password123"}'  
-curl -i -b userA.txt -X POST http://localhost:4000/api/notebook \  
-   -H "Content-Type: application/json" \  
-   -d '{"title":"Owned Entry","location":"Gallery 102","content":"Ownership test"}'  
+curl -i -c userA.txt -X POST http://localhost:4000/api/auth/login \
+   -H "Content-Type: application/json" \
+   -d '{"email":"userA@example.com","password":"password123"}'
+curl -i -b userA.txt -X POST http://localhost:4000/api/notebook \
+   -H "Content-Type: application/json" \
+   -d '{"title":"Owned Entry","location":"Gallery 102","content":"Ownership test"}'
 
    # User B logs in and attempts to modify User A's entry  
-curl -i -c userB.txt -X POST http://localhost:4000/api/auth/login \  
-   -H "Content-Type: application/json" \  
-   -d '{"email":"userB@example.com","password":"password123"}'  
-curl -i -b userB.txt -X PUT \  
-   http://localhost:4000/api/notebook/NOTEBOOK_ID \  
-   -H "Content-Type: application/json" \  
-   -d '{"title":"Hacked"}'  
+curl -i -c userB.txt -X POST http://localhost:4000/api/auth/login \
+   -H "Content-Type: application/json" \
+   -d '{"email":"userB@example.com","password":"password123"}'
+curl -i -b userB.txt -X PUT \
+   http://localhost:4000/api/notebook/NOTEBOOK_ID \
+   -H "Content-Type: application/json" \
+   -d '{"title":"Hacked"}'
 
-   Expected status response: 403
+# Expected status response: 403
 ```
 
 ```bash
 #34. ownership check when deleting another user's notebook entry (DELETE /api/notebook/:id)
-curl -i -b userB.txt -X DELETE \  
-   http://localhost:4000/api/notebook/NOTEBOOK_ID  
-   Expected status response: 403
+curl -i -b userB.txt -X DELETE \
+   http://localhost:4000/api/notebook/NOTEBOOK_ID
+
+# Expected status response: 403
 ```
 
 ```bash
 #35. Login rate limiting (POST /api/auth/login)
-for i in 1 2 3 4 5 6  
-do  
-curl -s -o /dev/null -w "%{http_code}\n" \  
-   -X POST http://localhost:4000/api/auth/login \  
-   -H "Content-Type: application/json" \  
-   -d '{"email":"test@example.com","password":"wrong"}'  
-   done  
-   Expected status response: 401, 401, 401, 401, 401, 429
+for i in 1 2 3 4 5 6
+do
+curl -s -o /dev/null -w "%{http_code}\n" \
+   -X POST http://localhost:4000/api/auth/login \
+   -H "Content-Type: application/json" \
+   -d '{"email":"test@example.com","password":"wrong"}'
+   done
+
+# Expected status response: 401, 401, 401, 401, 401, 429
 ```
 
 ```bash
 #36. Verify Helmet verification security headers (HEAD /api/notebook)
-curl -I http://localhost:4000/api/notebook  
-   Expected response headers include: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
+curl -I http://localhost:4000/api/notebook
+
+# Expected response headers include: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
 ```
 
 ## Additional Authentication Tests
