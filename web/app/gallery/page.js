@@ -14,12 +14,15 @@ export default function GalleryPage() {
 
             <div className={styles.galleryCard}>
                 <div className={styles.galleryList}>
-                    <h2>Galleries Map</h2>
-
-                    <p>Gallery 107, Main Hall</p>
-                    <p>Gallery 143, East Wing</p>
-                    <p>Gallery 206, North Gallery</p>
-                    <p>Gallery 272, West Wing</p>
+                    <div className={styles.galleryContainer}>
+                        <p>Gallery 107, Main Hall</p>
+                        <p>Gallery 143, East Wing</p>
+                        <p>Gallery 206, North Gallery</p>
+                        <p>Gallery 272, West Wing</p>
+                    </div>
+                    <div className={styles.stampBadge}>
+                        ARCHIVAL FLOORPLAN • WING B-2
+                    </div> 
                 </div>
 
                 <div className={styles.mapContainer}>
