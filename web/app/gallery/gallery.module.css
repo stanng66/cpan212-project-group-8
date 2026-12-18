@@ -24,7 +24,27 @@
     color: #d8cdaf;
     text-align: left;
 }
+.topStamp {
+    width: fit-content;
+    padding: 7px 16px;
+    border: 2px solid rgba(215, 197, 167, 0.628);
 
+    outline: 1px solid rgba(215, 197, 167, 0.25);
+    outline-offset: -4px;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: rotate(-2.5deg);
+    user-select: none;
+    font-family: var(--font-winston), serif;
+    color: rgba(255, 238, 195, 0.8);
+    font-size: 34px;
+
+    font-weight: 700;
+    margin-top:10px;
+
+    margin-bottom: 15px;
+}
 .pageDescription {
 margin-bottom:10px;
     text-align: left;

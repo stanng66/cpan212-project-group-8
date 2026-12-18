@@ -4,9 +4,9 @@ import styles from "./gallery.module.css";
 export default function GalleryPage() {
     return (
         <section className={styles.galleryPage}>
-            <h1 className={styles.pageTitle}>
-                Galleries Map
-            </h1>
+            <div className={styles.topStamp}>
+                MUSEUM MAP
+            </div>
 
             <p className={styles.pageDescription}>
                 Explore the museum's galleries, trace the movements of those inside, and uncover inconsistencies in their alibis.
