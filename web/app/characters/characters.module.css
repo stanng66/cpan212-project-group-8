@@ -32,6 +32,25 @@
     text-align: center;
 
 }
+.topStamp {
+    width: fit-content;
+    margin: 0 auto 22px;
+    padding: 7px 16px;
+    border: 2px solid rgba(215, 197, 167, 0.628);
+
+    outline: 1px solid rgba(215, 197, 167, 0.25);
+    outline-offset: -4px;
+    border-radius: 4px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    user-select: none;
+    font-family: var(--font-winston), serif;
+    color: rgba(255, 238, 195, 0.8);
+    font-size: 30px;
+    font-weight: 700;
+
+}
 .characterPage {
     padding: 20px;
     min-height: 55vh;
