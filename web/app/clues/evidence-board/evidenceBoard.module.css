@@ -1062,3 +1062,9 @@ font-weight:bold;
         grid-template-columns: 1fr;
     }
 }
+
+@media (min-width: 1001px) and (max-width: 1250px) {
+    .timeline-note {
+        left: -160px;
+    }
+}
