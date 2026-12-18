@@ -160,7 +160,9 @@ a {
 .navigation a:hover,
 .navigation a:focus-visible {
   background: linear-gradient(180deg, #ead8b8 0%, #d8c29a 100%);
-  color: #8b261d;
+  color: #430d08;
+  transform:translateY(5px);
+
 
 
   text-decoration: none;
@@ -893,6 +895,37 @@ a {
     cursor: not-allowed;
     background-color: var(--clr-primary);
 }
+/* authentication loading screen */
+.auth-loading {
+
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #352318;
+    background-image:
+        repeating-linear-gradient(
+            8deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.015) 2px,
+            transparent 4px,
+            transparent 9px
+        ),
+        radial-gradient(ellipse at 50% 40%, #3e2412, #352318 75%);
+}
+
+/* cream paper message */
+.auth-loading {
+    color: #fff6c5;
+    font-family: var(--font-winston), serif;
+    font-size: clamp(25px, 3vw, 34px);
+    text-align: center;
+    position: relative; 
+}
 
 /* ==================== */
 /* Header Authentication */
@@ -986,7 +1019,7 @@ a {
 }
 
 .recovery-code-box h3 {
-    color: #7a1818;
+    color: #560808;
     margin: 15px 0;
 }
 
@@ -1025,7 +1058,13 @@ a {
 .auth-reset-link:hover {
     color: #a52a2a;
 }
+.header-status{
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-weight:700;
+    font-family: var(--font-winston), serif;
 
+}
 /* Header recovery code link */
 
 .header-recovery-link {
@@ -1034,10 +1073,13 @@ a {
     font-weight: bold;
     text-decoration: underline;
     text-align: center;
+    font-family: var(--font-winston), serif;
+
 }
 
 .header-recovery-link:hover {
-    color: #ffffff;
+    color: #5a0909;
+    transform:translateY(-5px);
 }
 
 
