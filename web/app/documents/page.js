@@ -9,7 +9,9 @@ export default function Documents(){
     // array to store all case documents that are too big to be in the investigation dashboard
     const documents =[
         "/assets/clues/caseReport.png",
-        "/assets/clues/ferryTicket.png",
+        "/assets/clues/ferryTicket2.png",
+        "/assets/clues/accessLog.png",
+
     ];
     const [currentDocument,setCurrentDocument]=useState(0);
 
